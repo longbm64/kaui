@@ -43,9 +43,9 @@
 .k-chart__donut-label--inside { font-size: 9px; fill: #ffffff; stroke: none; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
 
 
-.k-chart__tooltip { position: absolute; z-index: 2; pointer-events: none; min-width: 9rem; padding: .55rem .65rem; border: 1px solid rgba(148,163,184,.3); border-radius: .35rem; background: rgba(15,23,42,.94); color: #f8fafc; font-size: .75rem; line-height: 1.5; white-space: pre; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.k-chart__tooltip { position: absolute; z-index: 2; pointer-events: none; min-width: 9rem; padding: .55rem .65rem; border: 1px solid rgba(148,163,184,.3); border-radius: .35rem; background: rgba(15,23,42,.94); color: #f8fafc; font-size: var(--k-size-xs, .6875rem); line-height: 1.5; white-space: pre; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
 .k-chart__tooltip[hidden], .k-chart__data[hidden] { display: none; }
-.k-chart__legend { display: flex; flex-wrap: wrap; gap: .8rem; padding: .55rem .75rem; border-top: 1px solid var(--k-chart-border); background: var(--k-chart-panel); font-size: .75rem; color: #a9b7ca; }
+.k-chart__legend { display: flex; flex-wrap: wrap; gap: .8rem; padding: .55rem .75rem; border-top: 1px solid var(--k-chart-border); background: var(--k-chart-panel); font-size: var(--k-size-xs, .6875rem); color: #a9b7ca; }
 .k-chart__legend-item { display: inline-flex; align-items: center; gap: .35rem; }
 .k-chart__legend-item::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--k-series-color, var(--k-chart-1)); }
 .k-chart__empty { display: grid; place-items: center; min-height: var(--k-chart-height); color: var(--k-chart-axis); background: var(--k-chart-bg); }

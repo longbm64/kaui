@@ -1,6 +1,6 @@
 # KAUI — Modern SCSS/CSS Kit & Component Framework
 
-[![Version](https://img.shields.io/badge/version-1.1.21-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.1.22-blue.svg)](package.json)
 [![License: KAUI Personal / Non-Commercial](https://img.shields.io/badge/License-KAUI%20Personal%20%2F%20Non--Commercial-blue.svg)](LICENSE)
 [![Tests: 176 passed](https://img.shields.io/badge/tests-176%20passed-brightgreen.svg)](test/kit.test.mjs)
 [![Bundle Size](https://img.shields.io/badge/bundle-<60KB%20all--in--one-informational.svg)](dist/kaui.min.css)
@@ -227,7 +227,7 @@ Link the compiled stylesheet directly in your HTML `<head>`:
 | **Neutral Grayscale** | `--k-color-neutral-{50..900}` | `50`: `#f8fafc`, `100`: `#f1f5f9`, `500`: `#64748b`, `900`: `#0f172a` |
 | **Semantic Aliases** | `--k-{semantic}` | `--k-primary`, `--k-secondary`, `--k-success`, `--k-bg`, `--k-text`, `--k-border` |
 | **Spacing Scale** | `--k-spacing-{0..16}` | `0`: `0`, `1`: `0.25rem` (4px), `4`: `1rem` (16px), `8`: `2rem`, `16`: `4rem` (64px) |
-| **Typography Scale** | `--k-size-{xs..4xl}` | `xs`: `0.75rem`, `sm`: `0.875rem`, `base`: `1rem`, `xl`: `1.25rem`, `4xl`: `2.25rem` |
+| **Typography Scale** | `--k-size-{xs..4xl}` | `xs`: `0.6875rem`, `sm`: `0.75rem`, `base`: `0.875rem`, `xl`: `1.125rem`, `4xl`: `1.875rem` |
 | **Font Families** | `--k-font-{sans\|mono}` | `sans`: System UI stack, `mono`: SFMono/Consolas monospace stack |
 | **Font Weights** | `--k-weight-{normal..bold}` | `normal`: `400`, `medium`: `500`, `semibold`: `600`, `bold`: `700` |
 | **Border Radii** | `--k-radius-{none..full}` | `none`: `0`, `sm`: `0.25rem`, `md`: `0.375rem`, `lg`: `0.5rem`, `xl`: `0.75rem`, `full`: `9999px` |

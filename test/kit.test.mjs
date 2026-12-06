@@ -781,12 +781,12 @@ describe('Tier 2: Boundary, Corner & Residual Cases', () => {
       assert.ok(numVal <= 0.75 || szXs.includes('12px'), '--k-size-xs must be 0.75rem or 12px or smaller');
     });
 
-    it('2.2.2 Largest font size --k-size-4xl is >= 2.25rem (36px)', (t) => {
+    it('2.2.2 Largest font size --k-size-4xl is >= 1.875rem (30px)', (t) => {
       if (!checkBuildReady(t)) return;
       const sz4xl = getVarValue(cssContent, '--k-size-4xl');
       assert.ok(sz4xl !== null, '--k-size-4xl must exist');
       const numVal = parseFloat(sz4xl);
-      assert.ok(numVal >= 2.0 || sz4xl.includes('36px'), '--k-size-4xl must be >= 2.25rem / 36px');
+      assert.ok(numVal >= 1.875 || sz4xl.includes('30px'), '--k-size-4xl must be >= 1.875rem / 30px');
     });
 
     it('2.2.3 Normal font weight (400) is strictly lower than bold font weight (700)', (t) => {

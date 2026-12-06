@@ -243,7 +243,7 @@
     width: 1.75rem;
     height: 1.75rem;
     padding: 0;
-    font-size: 1rem;
+    font-size: var(--k-size-base);
     line-height: 1;
     color: var(--k-color-text-muted);
     background: transparent;
@@ -408,7 +408,7 @@
       gap: 4px;
 
       &-title {
-        font-size: 0.6875rem;
+        font-size: var(--k-size-xs);
         font-weight: var(--k-weight-semibold, 600);
         color: var(--k-color-text-muted);
         text-transform: uppercase;
