@@ -1,0 +1,86 @@
+{
+  "version": "1.1.22",
+  "builtAt": "2026-12-06T03:57:03.123Z",
+  "files": {
+    "kaui.css": {
+      "bytes": 109772,
+      "sha256": "542a2c8697bb55faf0e8b956122b180185bc0b86ba5639b14e647f3a0c06b481"
+    },
+    "kaui.css.map": {
+      "bytes": 21022,
+      "sha256": "2f51c3455d42d6ec72534ffd43f5a07cdb7b62eada8f16cc8338457323815ca5"
+    },
+    "kaui.min.css": {
+      "bytes": 93900,
+      "sha256": "0b27a8ba6c6fc74bff93b0660321c0385f8214fa3fb6bbd98dfd0938dfb9883e"
+    },
+    "kaui.min.css.map": {
+      "bytes": 16744,
+      "sha256": "6e0f66b31b55ee6801bd73e97d6e5ef50545ee4dcd2ae73490a31a7b1b633be2"
+    },
+    "kaui.js": {
+      "bytes": 60797,
+      "sha256": "c9aa5a50181a083d27e8a107bf113a67f3b1bca8c87c096d0078577c207e97ae"
+    },
+    "kaui.min.js": {
+      "bytes": 60690,
+      "sha256": "ae77d0c452e375ee2c7051f7e6659eec4a1506ca2def06f5d6ffd8a1831734ec"
+    },
+    "kaui-chart.css": {
+      "bytes": 4771,
+      "sha256": "43af5e1f9e2d555df2f639936b8d02b9e1d10a045edc15cdcafbdaeac826b6a2"
+    },
+    "kaui-chart.js": {
+      "bytes": 18594,
+      "sha256": "7ebedd1499a279fbf9e10e50eca2e2721b84df9ffea11e05aee71f1a3f67c936"
+    },
+    "kaui-chart.min.css": {
+      "bytes": 3934,
+      "sha256": "6793b8f18c303bae6dc41c0aff4e86958bca04f15f1bcc96d65916de1060696b"
+    },
+    "kaui-chart.min.js": {
+      "bytes": 18487,
+      "sha256": "84a99400a9a0cf66931bdec5e930ede86d7d6a9ce846c6fedffabb5e5361bca6"
+    },
+    "kaui-agent-manifest.json": {
+      "bytes": 12084,
+      "sha256": "1fc3622911e49e5b6179e78665c99e0111fbeea23c189a7546e0b6e37f7c6071"
+    },
+    "tokens/kaui.tokens.json": {
+      "bytes": 4616,
+      "sha256": "821bd4a87795de6ba711e4116e6af6d4b9ee1046ec8403203a9fd58e4a5b688c"
+    },
+    "tokens/kaui.tokens.css": {
+      "bytes": 3074,
+      "sha256": "c082846fc7b94f2d2e4540e58cce0dcee4deaf3f83bada16d0f11ff4f4214ff9"
+    },
+    "tokens/kaui.tokens.dart": {
+      "bytes": 4551,
+      "sha256": "dff35b47cacedbdb09e87bdc8ee48d2cabb4164a3ed196dd06156331649fe6da"
+    },
+    "tokens/KauiTokens.kt": {
+      "bytes": 3564,
+      "sha256": "7b2f6c22de7f10bba454233040f76ca980b6e1c82c75ff03361b274778cd0fe1"
+    },
+    "tokens/KauiTokens.swift": {
+      "bytes": 7265,
+      "sha256": "949e4ee91e702f785f2516b34cf11aa605f67be3318b2bff7df3e9100c682349"
+    },
+    "icons/sprite.svg": {
+      "bytes": 1378773,
+      "sha256": "b242a7045e92783501e14689f3d4dab0840c6691997ac099760288ebb9c966e1"
+    },
+    "icons/sprite-ui.svg": {
+      "bytes": 82405,
+      "sha256": "7efd875bb45e3839c0e90eae8d7b00fd478afb9dd123d3e9988ab77b6eb2e477"
+    },
+    "icons/kaui-icons.css": {
+      "bytes": 552,
+      "sha256": "e1131202f1f9e30798d7b363baaea8f61a3236cce92618fd582a53b8e51d1301"
+    },
+    "icons/kaui-icons.json": {
+      "bytes": 149530,
+      "sha256": "59791969b237c7d4b839e90f4adf623de60868b20ea3d8e7dbd270e10409ee5f"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 /*!
- * KAUI CSS Kit v1.1.21
+ * KAUI CSS Kit v1.1.22
  * Copyright (c) 2026 KAUI Contributors
  * License: KAUI Personal / Non-Commercial License (contact@filekat.com)
  * Official Website: https://kaui.filekat.com
@@ -140,7 +140,7 @@
   border-radius: 0.35rem;
   background: rgba(15, 23, 42, 0.94);
   color: #f8fafc;
-  font-size: 0.75rem;
+  font-size: var(--k-size-xs, 0.6875rem);
   line-height: 1.5;
   white-space: pre;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
@@ -157,7 +157,7 @@
   padding: 0.55rem 0.75rem;
   border-top: 1px solid var(--k-chart-border);
   background: var(--k-chart-panel);
-  font-size: 0.75rem;
+  font-size: var(--k-size-xs, 0.6875rem);
   color: #a9b7ca;
 }
 

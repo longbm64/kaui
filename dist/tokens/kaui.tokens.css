@@ -1,5 +1,5 @@
 /*!
- * KAUI CSS Kit v1.1.21
+ * KAUI CSS Kit v1.1.22
  * Copyright (c) 2026 KAUI Contributors
  * License: KAUI Personal / Non-Commercial License (contact@filekat.com)
  * Official Website: https://kaui.filekat.com
@@ -91,12 +91,12 @@
   --k-radius-lg: 0.5rem;
   --k-radius-xl: 0.75rem;
   --k-radius-full: 9999px;
-  --k-size-xs: 0.75rem;
-  --k-size-sm: 0.875rem;
-  --k-size-base: 1rem;
-  --k-size-lg: 1.125rem;
-  --k-size-xl: 1.25rem;
-  --k-size-2xl: 1.5rem;
-  --k-size-3xl: 1.875rem;
-  --k-size-4xl: 2.25rem;
+  --k-size-xs: 0.6875rem;
+  --k-size-sm: 0.75rem;
+  --k-size-base: 0.875rem;
+  --k-size-lg: 1rem;
+  --k-size-xl: 1.125rem;
+  --k-size-2xl: 1.25rem;
+  --k-size-3xl: 1.5rem;
+  --k-size-4xl: 1.875rem;
 }
