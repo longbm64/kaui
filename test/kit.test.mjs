@@ -225,8 +225,8 @@ describe('Tier 1: Feature Coverage (Isolated Happy Path)', () => {
     it('2.8 Stepped semantic typography hierarchy tokens resolve in strictly increasing order from 14px base', (t) => {
       if (!checkBuildReady(t)) return;
       const expectedSteps = [
-        ['--k-size-overline', '--k-size-xs', 11],
-        ['--k-size-caption', '--k-size-sm', 12],
+        ['--k-size-overline', '--k-size-xs', 12],
+        ['--k-size-caption', '--k-size-sm', 13],
         ['--k-size-body', '--k-size-base', 14],
         ['--k-size-subtitle', '--k-size-lg', 16],
         ['--k-size-title', '--k-size-xl', 18],
@@ -254,8 +254,19 @@ describe('Tier 1: Feature Coverage (Isolated Happy Path)', () => {
       }
       assert.match(cssContent, /\.k-sidebar__link\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-sidebar__link must use var(--k-size-base)');
       assert.match(cssContent, /\.k-toast__title\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-toast__title must use var(--k-size-base)');
-      assert.match(cssContent, /\.k-toast__body\s*\{[^}]*font-size:\s*var\(--k-size-sm\)/, '.k-toast__body must use var(--k-size-sm)');
+      assert.match(cssContent, /\.k-toast__body\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-toast__body must use var(--k-size-base)');
       assert.match(cssContent, /\.k-toast__time\s*\{[^}]*font-size:\s*var\(--k-size-xs\)/, '.k-toast__time must use var(--k-size-xs)');
+      assert.match(cssContent, /\.k-form-label\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-form-label must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-card__subtitle\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-card__subtitle must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-navbar__text\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-navbar__text must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-table th\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-table th must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-modal__header \.k-modal__subtitle\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-modal__header .k-modal__subtitle must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-modal__footer \.k-btn:not\(\.k-btn--sm\):not\(\.k-btn--lg\)\s*\{[^}]*--k-btn-font-size:\s*var\(--k-size-base\)/, '.k-modal__footer default .k-btn must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-dropdown__item\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-dropdown__item must use var(--k-size-base)');
+      assert.match(cssContent, /(?:^|\n|\})\s*\.k-popover__content\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-popover__content must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-breadcrumb\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-breadcrumb must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-form-hint\s*\{[^}]*font-size:\s*var\(--k-size-sm\)/, '.k-form-hint must use var(--k-size-sm)');
+      assert.match(cssContent, /\.k-form-feedback\s*\{[^}]*font-size:\s*var\(--k-size-sm\)/, '.k-form-feedback must use var(--k-size-sm)');
     });
   });
 

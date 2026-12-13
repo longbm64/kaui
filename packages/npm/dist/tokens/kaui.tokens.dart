@@ -101,8 +101,8 @@ class KauiRadius {
 }
 
 class KauiTypography {
-  static const double sXs = 11;
-  static const double sSm = 12;
+  static const double sXs = 12;
+  static const double sSm = 13;
   static const double sBase = 14;
   static const double sLg = 16;
   static const double sXl = 18;
@@ -115,6 +115,6 @@ class KauiTypography {
   static const double title = 18;
   static const double subtitle = 16;
   static const double body = 14;
-  static const double caption = 12;
-  static const double overline = 11;
+  static const double caption = 13;
+  static const double overline = 12;
 }

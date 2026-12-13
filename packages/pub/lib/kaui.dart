@@ -25,8 +25,8 @@ class KauiTypography {
   static const double title = 18.0;
   static const double subtitle = 16.0;
   static const double body = 14.0;
-  static const double caption = 12.0;
-  static const double overline = 11.0;
+  static const double caption = 13.0;
+  static const double overline = 12.0;
 
   static TextTheme textTheme() => const TextTheme(
         displaySmall: TextStyle(fontSize: display, fontWeight: FontWeight.w700, height: 1.25),
