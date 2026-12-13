@@ -1,3 +1,8 @@
+## 1.1.27
+
+- Synchronized with KAUI CSS Kit v1.1.27.
+- Removed bold/semibold font-weight on active sidebar items (`.k-sidebar__link.is-active` and demo `.demo-sidebar__link.is-active`) and pinned regular weight (`var(--k-weight-normal, 400)`) on `.k-sidebar__link` and `.k-tabs__tab`.
+
 ## 1.1.26
 
 - Synchronized with KAUI CSS Kit v1.1.26.
