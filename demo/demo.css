@@ -1202,9 +1202,6 @@ html { scroll-behavior: auto; }
   background-color: var(--demo-sidebar-active-bg);
   color: var(--k-primary-hover, #1d4ed8);
 }
-.demo-body .demo-sidebar__link.is-active {
-  font-weight: var(--k-weight-semibold, 600);
-}
 
 [data-theme="dark"] .demo-body .demo-sidebar__link.is-active,
 [data-theme="dark"] .demo-body .demo-sidebar__link:hover,
