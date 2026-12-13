@@ -1,3 +1,10 @@
+## 1.1.23
+
+- Synchronized with KAUI CSS Kit v1.1.23.
+- Unified Modal (.k-modal) & Confirm (.k-confirm) runtime defaults: static backdrop, Escape dismiss, Enter confirm.
+- Modal footer uses header close button instead of footer Cancel; Confirm uses single medium size (32rem) with no header.
+- Confirm body enforces 3-line structure (icon, title, optional description auto-hidden when empty) and equal-width footer buttons.
+
 ## 1.1.22
 
 - Synchronized with KAUI CSS Kit v1.1.22.
