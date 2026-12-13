@@ -175,9 +175,9 @@ function main() {
           `## ${nextVersion}`,
           '',
           `- Synchronized with KAUI CSS Kit v${nextVersion}.`,
-          '- Unified Modal (.k-modal) & Confirm (.k-confirm) runtime defaults: static backdrop, Escape dismiss, Enter confirm.',
-          '- Modal footer uses header close button instead of footer Cancel; Confirm uses single medium size (32rem) with no header.',
-          '- Confirm body enforces 3-line structure (icon, title, optional description auto-hidden when empty) and equal-width footer buttons.',
+          '- Standardized default font size at 14px (0.875rem) with stepped semantic typography hierarchy (display 30px, header 24px, heading 20px, title 18px, subtitle 16px, body 14px, caption 12px, overline 11px).',
+          '- Added semantic typography tokens (--k-size-display..overline), utility classes (.k-display..overline), and multi-platform KauiTypography outputs (CSS, Dart, Kotlin, Swift).',
+          '- Added KauiTypography and default 14px TextTheme bindings to KauiTheme.light() and KauiTheme.dark() in Flutter.',
           ''
         ].join('\n');
         pubChangelog = `${changelogNotes}\n` + pubChangelog;
@@ -267,6 +267,13 @@ function main() {
       transition: 'KAUI 1.0.x remains MIT; KAUI 1.1.0+ requires permission for commercial use.'
     },
     strictRule: 'MANDATORY: Use ONLY KAUI CSS Kit. Do NOT invent, custom-write, or recreate CSS when matching KAUI classes, components, or tokens exist. Custom CSS is strictly forbidden unless explicitly documented as unsupported by this manifest.',
+    typography: {
+      defaultSize: '14px',
+      baseToken: '--k-size-base',
+      scaleTokens: ['--k-size-xs', '--k-size-sm', '--k-size-base', '--k-size-lg', '--k-size-xl', '--k-size-2xl', '--k-size-3xl', '--k-size-4xl'],
+      hierarchyTokens: ['--k-size-display', '--k-size-header', '--k-size-heading', '--k-size-title', '--k-size-subtitle', '--k-size-body', '--k-size-caption', '--k-size-overline'],
+      hierarchyClasses: ['.k-display', '.k-header', '.k-heading', '.k-title', '.k-subtitle', '.k-body', '.k-caption', '.k-overline']
+    },
     components: Object.assign({}, baseManifest.components || {}, {
       extended: extendedComponents
     }),

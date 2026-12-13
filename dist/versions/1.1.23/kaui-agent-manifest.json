@@ -278,7 +278,7 @@
       "htmlSnippet": "<header class=\"k-navbar k-navbar--expand-lg k-navbar--sticky k-navbar--shadow\">\n  <div class=\"k-navbar__container\">\n    <a class=\"k-navbar__brand\" href=\"#\"><i data-kaui-icon=\"compass\"></i> Brand</a>\n    <button type=\"button\" class=\"k-navbar__toggle\" aria-label=\"Toggle menu\" aria-expanded=\"false\"><i data-kaui-icon=\"menu\"></i></button>\n    <div class=\"k-navbar__menu\">\n      <ul class=\"k-navbar__nav\">\n        <li><a class=\"k-navbar__link is-active\" href=\"#\">Home</a></li>\n        <li class=\"k-navbar__item--has-children\">\n          <button type=\"button\" class=\"k-navbar__link\" aria-haspopup=\"true\" aria-expanded=\"false\">Products <i data-kaui-icon=\"chevron-down\"></i></button>\n          <ul class=\"k-navbar__submenu\">\n            <li><a class=\"k-navbar__link\" href=\"#\">Analytics</a></li>\n            <li><a class=\"k-navbar__link\" href=\"#\">Security</a></li>\n          </ul>\n        </li>\n      </ul>\n    </div>\n  </div>\n</header>"
     }
   },
-  "builtAt": "2026-12-13T04:07:17.330Z",
+  "builtAt": "2026-12-13T04:29:14.218Z",
   "build": {
     "version": "1.1.23",
     "mainCss": "dist/kaui.min.css",
@@ -299,5 +299,39 @@
     "dist/icons/sprite-ui.svg",
     "dist/icons/kaui-icons.css",
     "dist/icons/kaui-icons.json"
-  ]
+  ],
+  "typography": {
+    "defaultSize": "14px",
+    "baseToken": "--k-size-base",
+    "scaleTokens": [
+      "--k-size-xs",
+      "--k-size-sm",
+      "--k-size-base",
+      "--k-size-lg",
+      "--k-size-xl",
+      "--k-size-2xl",
+      "--k-size-3xl",
+      "--k-size-4xl"
+    ],
+    "hierarchyTokens": [
+      "--k-size-display",
+      "--k-size-header",
+      "--k-size-heading",
+      "--k-size-title",
+      "--k-size-subtitle",
+      "--k-size-body",
+      "--k-size-caption",
+      "--k-size-overline"
+    ],
+    "hierarchyClasses": [
+      ".k-display",
+      ".k-header",
+      ".k-heading",
+      ".k-title",
+      ".k-subtitle",
+      ".k-body",
+      ".k-caption",
+      ".k-overline"
+    ]
+  }
 }

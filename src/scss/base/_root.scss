@@ -20,6 +20,17 @@
     --k-#{$name}: #{$value};
   }
 
+  // Semantic Typography Hierarchy Aliases (centered on 14px base)
+  --k-size-display: var(--k-size-4xl);
+  --k-size-header: var(--k-size-3xl);
+  --k-size-heading: var(--k-size-2xl);
+  --k-size-title: var(--k-size-xl);
+  --k-size-subtitle: var(--k-size-lg);
+  --k-size-body: var(--k-size-base);
+  --k-size-caption: var(--k-size-sm);
+  --k-size-overline: var(--k-size-xs);
+  --k-line-height-normal: var(--k-line-height-base);
+
   // Radii Tokens
   @each $name, $value in $radii {
     --k-radius-#{$name}: #{$value};

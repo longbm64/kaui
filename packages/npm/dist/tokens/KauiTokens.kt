@@ -1,5 +1,5 @@
 // ============================================================================
-// KAUI CSS Kit v1.1.23
+// KAUI CSS Kit v1.1.24
 // Copyright (c) 2026 KAUI Contributors | Personal / Non-Commercial License
 // Official Website: https://kaui.filekat.com
 // GitHub Project:  https://github.com/longbm64/kaui
@@ -9,6 +9,8 @@ package com.kaui.tokens
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.TextUnit
 
 object KauiColors {
     val primary50 = Color(0xFFEFF6FF)
@@ -102,4 +104,23 @@ object KauiRadius {
     val lg: Dp = 8.dp
     val xl: Dp = 12.dp
     val full: Dp = 159984.dp
+}
+
+object KauiTypography {
+    val sXs: TextUnit = 11.sp
+    val sSm: TextUnit = 12.sp
+    val sBase: TextUnit = 14.sp
+    val sLg: TextUnit = 16.sp
+    val sXl: TextUnit = 18.sp
+    val s2xl: TextUnit = 20.sp
+    val s3xl: TextUnit = 24.sp
+    val s4xl: TextUnit = 30.sp
+    val display: TextUnit = 30.sp
+    val header: TextUnit = 24.sp
+    val heading: TextUnit = 20.sp
+    val title: TextUnit = 18.sp
+    val subtitle: TextUnit = 16.sp
+    val body: TextUnit = 14.sp
+    val caption: TextUnit = 12.sp
+    val overline: TextUnit = 11.sp
 }

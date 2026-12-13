@@ -1,3 +1,10 @@
+## 1.1.24
+
+- Synchronized with KAUI CSS Kit v1.1.24.
+- Standardized default font size at 14px (0.875rem) with stepped semantic typography hierarchy (display 30px, header 24px, heading 20px, title 18px, subtitle 16px, body 14px, caption 12px, overline 11px).
+- Added semantic typography tokens (--k-size-display..overline), utility classes (.k-display..overline), and multi-platform KauiTypography outputs (CSS, Dart, Kotlin, Swift).
+- Added KauiTypography and default 14px TextTheme bindings to KauiTheme.light() and KauiTheme.dark() in Flutter.
+
 ## 1.1.23
 
 - Synchronized with KAUI CSS Kit v1.1.23.

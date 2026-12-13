@@ -215,6 +215,48 @@ describe('Tier 1: Feature Coverage (Isolated Happy Path)', () => {
       assert.match(cssContent, /\bh2\b/, 'Base heading h2 selector must exist');
       assert.match(cssContent, /\bh3\b/, 'Base heading h3 selector must exist');
     });
+
+    it('2.7 Default font size --k-size-base is 0.875rem (14px) and bound to body', (t) => {
+      if (!checkBuildReady(t)) return;
+      assert.equal(getVarValue(cssContent, '--k-size-base'), '0.875rem', '--k-size-base must be 0.875rem (14px)');
+      assert.match(cssContent, /\bbody\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, 'body must bind font-size to var(--k-size-base)');
+    });
+
+    it('2.8 Stepped semantic typography hierarchy tokens resolve in strictly increasing order from 14px base', (t) => {
+      if (!checkBuildReady(t)) return;
+      const expectedSteps = [
+        ['--k-size-overline', '--k-size-xs', 11],
+        ['--k-size-caption', '--k-size-sm', 12],
+        ['--k-size-body', '--k-size-base', 14],
+        ['--k-size-subtitle', '--k-size-lg', 16],
+        ['--k-size-title', '--k-size-xl', 18],
+        ['--k-size-heading', '--k-size-2xl', 20],
+        ['--k-size-header', '--k-size-3xl', 24],
+        ['--k-size-display', '--k-size-4xl', 30]
+      ];
+      let prevPx = 0;
+      for (const [roleVar, scaleVar, expectedPx] of expectedSteps) {
+        const roleVal = getVarValue(cssContent, roleVar);
+        assert.equal(roleVal, `var(${scaleVar})`, `${roleVar} must alias var(${scaleVar})`);
+        const scaleVal = getVarValue(cssContent, scaleVar);
+        assert.ok(scaleVal !== null, `${scaleVar} must exist`);
+        const pxVal = parseFloat(scaleVal) * 16;
+        assert.equal(pxVal, expectedPx, `${roleVar} -> ${scaleVar} must equal ${expectedPx}px`);
+        assert.ok(pxVal > prevPx, `${roleVar} (${pxVal}px) must be strictly larger than previous step (${prevPx}px)`);
+        prevPx = pxVal;
+      }
+    });
+
+    it('2.9 Semantic typography classes and component hierarchy styles are emitted', (t) => {
+      if (!checkBuildReady(t)) return;
+      for (const cls of ['.k-display', '.k-header', '.k-heading', '.k-title', '.k-subtitle', '.k-body', '.k-caption', '.k-overline', '.k-card__subtitle', '.k-modal__subtitle']) {
+        assert.ok(cssContent.includes(cls), `Class ${cls} must be present in compiled CSS`);
+      }
+      assert.match(cssContent, /\.k-sidebar__link\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-sidebar__link must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-toast__title\s*\{[^}]*font-size:\s*var\(--k-size-base\)/, '.k-toast__title must use var(--k-size-base)');
+      assert.match(cssContent, /\.k-toast__body\s*\{[^}]*font-size:\s*var\(--k-size-sm\)/, '.k-toast__body must use var(--k-size-sm)');
+      assert.match(cssContent, /\.k-toast__time\s*\{[^}]*font-size:\s*var\(--k-size-xs\)/, '.k-toast__time must use var(--k-size-xs)');
+    });
   });
 
   // Feature Area 3: Spacing Tokens (5 assertions)

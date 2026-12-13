@@ -11,7 +11,10 @@ const tokens = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
 const css = fs.readFileSync(cssPath, 'utf8');
 const requiredCssTokens = [
   '--k-color-primary-600', '--k-color-secondary-600', '--k-color-surface', '--k-color-text-main', '--k-color-border',
-  '--k-spacing-4', '--k-spacing-16', '--k-size-base', '--k-radius-md', '--k-shadow-md', '--k-z-modal'
+  '--k-spacing-4', '--k-spacing-16', '--k-size-base',
+  '--k-size-display', '--k-size-header', '--k-size-heading', '--k-size-title',
+  '--k-size-subtitle', '--k-size-body', '--k-size-caption', '--k-size-overline',
+  '--k-radius-md', '--k-shadow-md', '--k-z-modal'
 ];
 const missing = requiredCssTokens.filter((token) => !css.includes(`${token}:`));
 if (missing.length) {

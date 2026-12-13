@@ -1,5 +1,5 @@
 // ============================================================================
-// KAUI CSS Kit v1.1.23
+// KAUI CSS Kit v1.1.24
 // Copyright (c) 2026 KAUI Contributors | Personal / Non-Commercial License
 // Official Website: https://kaui.filekat.com
 // GitHub Project:  https://github.com/longbm64/kaui
@@ -98,4 +98,23 @@ class KauiRadius {
   static const double lg = 8;
   static const double xl = 12;
   static const double full = 159984;
+}
+
+class KauiTypography {
+  static const double sXs = 11;
+  static const double sSm = 12;
+  static const double sBase = 14;
+  static const double sLg = 16;
+  static const double sXl = 18;
+  static const double s2xl = 20;
+  static const double s3xl = 24;
+  static const double s4xl = 30;
+  static const double display = 30;
+  static const double header = 24;
+  static const double heading = 20;
+  static const double title = 18;
+  static const double subtitle = 16;
+  static const double body = 14;
+  static const double caption = 12;
+  static const double overline = 11;
 }

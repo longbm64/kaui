@@ -128,6 +128,7 @@
   "typography": {
     "fontSans": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
     "fontMono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace",
+    "baseSize": "14px",
     "size": {
       "xs": "0.6875rem",
       "sm": "0.75rem",
@@ -137,6 +138,16 @@
       "2xl": "1.25rem",
       "3xl": "1.5rem",
       "4xl": "1.875rem"
+    },
+    "hierarchy": {
+      "display": "{typography.size.4xl}",
+      "header": "{typography.size.3xl}",
+      "heading": "{typography.size.2xl}",
+      "title": "{typography.size.xl}",
+      "subtitle": "{typography.size.lg}",
+      "body": "{typography.size.base}",
+      "caption": "{typography.size.sm}",
+      "overline": "{typography.size.xs}"
     },
     "weight": {
       "normal": 400,
@@ -189,5 +200,5 @@
       "border": "#334155"
     }
   },
-  "generatedAt": "2026-12-13T04:07:16.974Z"
+  "generatedAt": "2026-12-13T04:29:13.898Z"
 }

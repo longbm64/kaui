@@ -1,6 +1,6 @@
 # KAUI — Modern SCSS/CSS Kit & Component Framework
 
-[![Version](https://img.shields.io/badge/version-1.1.23-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.1.24-blue.svg)](package.json)
 [![License: KAUI Personal / Non-Commercial](https://img.shields.io/badge/License-KAUI%20Personal%20%2F%20Non--Commercial-blue.svg)](LICENSE)
 [![Tests: 176 passed](https://img.shields.io/badge/tests-176%20passed-brightgreen.svg)](test/kit.test.mjs)
 [![Bundle Size](https://img.shields.io/badge/bundle-<60KB%20all--in--one-informational.svg)](dist/kaui.min.css)
@@ -254,7 +254,8 @@ Link the compiled stylesheet directly in your HTML `<head>`:
 | **Neutral Grayscale** | `--k-color-neutral-{50..900}` | `50`: `#f8fafc`, `100`: `#f1f5f9`, `500`: `#64748b`, `900`: `#0f172a` |
 | **Semantic Aliases** | `--k-{semantic}` | `--k-primary`, `--k-secondary`, `--k-success`, `--k-bg`, `--k-text`, `--k-border` |
 | **Spacing Scale** | `--k-spacing-{0..16}` | `0`: `0`, `1`: `0.25rem` (4px), `4`: `1rem` (16px), `8`: `2rem`, `16`: `4rem` (64px) |
-| **Typography Scale** | `--k-size-{xs..4xl}` | `xs`: `0.6875rem`, `sm`: `0.75rem`, `base`: `0.875rem`, `xl`: `1.125rem`, `4xl`: `1.875rem` |
+| **Typography Scale** | `--k-size-{xs..4xl}` | Default `14px` (`base`: `0.875rem`); `xs`: `0.6875rem` (11px), `sm`: `0.75rem` (12px), `lg`: `1rem` (16px), `xl`: `1.125rem` (18px), `2xl`: `1.25rem` (20px), `3xl`: `1.5rem` (24px), `4xl`: `1.875rem` (30px) |
+| **Typography Hierarchy** | `--k-size-{role}` & `.k-{role}` | Stepped from 14px base: `display` (30px), `header` (24px), `heading` (20px), `title` (18px), `subtitle` (16px), `body` (14px default), `caption` (12px), `overline` (11px) |
 | **Font Families** | `--k-font-{sans\|mono}` | `sans`: System UI stack, `mono`: SFMono/Consolas monospace stack |
 | **Font Weights** | `--k-weight-{normal..bold}` | `normal`: `400`, `medium`: `500`, `semibold`: `600`, `bold`: `700` |
 | **Border Radii** | `--k-radius-{none..full}` | `none`: `0`, `sm`: `0.25rem`, `md`: `0.375rem`, `lg`: `0.5rem`, `xl`: `0.75rem`, `full`: `9999px` |

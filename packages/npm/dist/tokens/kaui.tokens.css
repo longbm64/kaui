@@ -1,5 +1,5 @@
 /*!
- * KAUI CSS Kit v1.1.23
+ * KAUI CSS Kit v1.1.24
  * Copyright (c) 2026 KAUI Contributors
  * License: KAUI Personal / Non-Commercial License (contact@filekat.com)
  * Official Website: https://kaui.filekat.com
@@ -99,4 +99,12 @@
   --k-size-2xl: 1.25rem;
   --k-size-3xl: 1.5rem;
   --k-size-4xl: 1.875rem;
+  --k-size-display: var(--k-size-4xl);
+  --k-size-header: var(--k-size-3xl);
+  --k-size-heading: var(--k-size-2xl);
+  --k-size-title: var(--k-size-xl);
+  --k-size-subtitle: var(--k-size-lg);
+  --k-size-body: var(--k-size-base);
+  --k-size-caption: var(--k-size-sm);
+  --k-size-overline: var(--k-size-xs);
 }
