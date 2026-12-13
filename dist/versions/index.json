@@ -1,5 +1,5 @@
 {
-  "latest": "1.1.23",
+  "latest": "1.1.24",
   "versions": {
     "1.0.0": {
       "version": "1.0.0",
@@ -3802,6 +3802,173 @@
         {
           "name": "icons/kaui-icons.json",
           "url": "https://kaui.filekat.com/dist/versions/1.1.23/icons%2Fkaui-icons.json",
+          "metadata": {
+            "bytes": 149530,
+            "sha256": "59791969b237c7d4b839e90f4adf623de60868b20ea3d8e7dbd270e10409ee5f"
+          }
+        }
+      ]
+    },
+    "1.1.24": {
+      "version": "1.1.24",
+      "builtAt": "2026-12-13T04:31:09.471Z",
+      "directory": "dist/versions/1.1.24",
+      "files": [
+        {
+          "name": "kaui.css",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui.css",
+          "metadata": {
+            "bytes": 111268,
+            "sha256": "af84ae5800e74de336f7ebdebd129e7da1ca1bf40ffd79047096cbeae1bf8bbc"
+          }
+        },
+        {
+          "name": "kaui.css.map",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui.css.map",
+          "metadata": {
+            "bytes": 21252,
+            "sha256": "6503b89bb131a35f72d36171e8ad621967c9236f1f4b86e4cebfa883bc59f27f"
+          }
+        },
+        {
+          "name": "kaui.min.css",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui.min.css",
+          "metadata": {
+            "bytes": 95277,
+            "sha256": "c847c39c2336c8a986d89a938d57da3f6d5dc78dc6579c1f2f6ca37ec886b2c3"
+          }
+        },
+        {
+          "name": "kaui.min.css.map",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui.min.css.map",
+          "metadata": {
+            "bytes": 16888,
+            "sha256": "ce54dbe0eb997cc5a471b03a23ca314ae833983b6fe7ae14e4f5d5373d588adb"
+          }
+        },
+        {
+          "name": "kaui.js",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui.js",
+          "metadata": {
+            "bytes": 64436,
+            "sha256": "9d4967fba12f22ec347e209e606c29ac7be3fec90476a8cb98f18971fd075f9f"
+          }
+        },
+        {
+          "name": "kaui.min.js",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui.min.js",
+          "metadata": {
+            "bytes": 64329,
+            "sha256": "46779d6b12039851d89b305a8fab400b79002cc5d7f1a7867686bd58b01bd814"
+          }
+        },
+        {
+          "name": "kaui-chart.css",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui-chart.css",
+          "metadata": {
+            "bytes": 4771,
+            "sha256": "320bee58c286b19b2b838cc37ef3285fb4960165c5e6f465bd9f6af612a62484"
+          }
+        },
+        {
+          "name": "kaui-chart.js",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui-chart.js",
+          "metadata": {
+            "bytes": 18594,
+            "sha256": "5ae618e5e0c92db9b433c6bc2ead57bb01ba12d2882beeda8fd03c7854045125"
+          }
+        },
+        {
+          "name": "kaui-chart.min.css",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui-chart.min.css",
+          "metadata": {
+            "bytes": 3934,
+            "sha256": "6454af96eeb17dec7c2a9df27eb822611d511a7de2a51eac41d17c0b34262ec5"
+          }
+        },
+        {
+          "name": "kaui-chart.min.js",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui-chart.min.js",
+          "metadata": {
+            "bytes": 18487,
+            "sha256": "388b4f8ca4cfddbcd7d7df3f1204060386951ed25a6c4c042e72b616a55d46d0"
+          }
+        },
+        {
+          "name": "kaui-agent-manifest.json",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/kaui-agent-manifest.json",
+          "metadata": {
+            "bytes": 13613,
+            "sha256": "7f0812e89bc58494df18805f4e1329995a9d163523af1b71e0c5cf6034456fc9"
+          }
+        },
+        {
+          "name": "tokens/kaui.tokens.json",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/tokens%2Fkaui.tokens.json",
+          "metadata": {
+            "bytes": 4994,
+            "sha256": "795f2da985f28d57a1535b067fc92f035d30239a8912e2ca8229d2c3237929bd"
+          }
+        },
+        {
+          "name": "tokens/kaui.tokens.css",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/tokens%2Fkaui.tokens.css",
+          "metadata": {
+            "bytes": 3379,
+            "sha256": "187a07c3409338d45fdb3d344c94471adc6ad55eb6ed86f334f50c7203c341ca"
+          }
+        },
+        {
+          "name": "tokens/kaui.tokens.dart",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/tokens%2Fkaui.tokens.dart",
+          "metadata": {
+            "bytes": 5122,
+            "sha256": "ccd96cb02eb73587de7f34cfe1520ed438910d455a55c96aba6df50294053f28"
+          }
+        },
+        {
+          "name": "tokens/KauiTokens.kt",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/tokens%2FKauiTokens.kt",
+          "metadata": {
+            "bytes": 4180,
+            "sha256": "20a534b179df542406a3e5eadd5b26f2755b320297265fe2b956d0bcf760bb36"
+          }
+        },
+        {
+          "name": "tokens/KauiTokens.swift",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/tokens%2FKauiTokens.swift",
+          "metadata": {
+            "bytes": 7970,
+            "sha256": "b920edcb1fc9eddf5131733d6ec02804072c566f5d903929a6a6f3022e4252c5"
+          }
+        },
+        {
+          "name": "icons/sprite.svg",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/icons%2Fsprite.svg",
+          "metadata": {
+            "bytes": 1378773,
+            "sha256": "b242a7045e92783501e14689f3d4dab0840c6691997ac099760288ebb9c966e1"
+          }
+        },
+        {
+          "name": "icons/sprite-ui.svg",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/icons%2Fsprite-ui.svg",
+          "metadata": {
+            "bytes": 82405,
+            "sha256": "7efd875bb45e3839c0e90eae8d7b00fd478afb9dd123d3e9988ab77b6eb2e477"
+          }
+        },
+        {
+          "name": "icons/kaui-icons.css",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/icons%2Fkaui-icons.css",
+          "metadata": {
+            "bytes": 552,
+            "sha256": "5fab7606fbc22c14fd6c1762763ff5c471a32c523cfcfc3869a9c5937fd1b708"
+          }
+        },
+        {
+          "name": "icons/kaui-icons.json",
+          "url": "https://kaui.filekat.com/dist/versions/1.1.24/icons%2Fkaui-icons.json",
           "metadata": {
             "bytes": 149530,
             "sha256": "59791969b237c7d4b839e90f4adf623de60868b20ea3d8e7dbd270e10409ee5f"
