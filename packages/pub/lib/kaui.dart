@@ -18,10 +18,34 @@ class KauiSpacing {
   static const s6 = 24.0;
 }
 
+class KauiTypography {
+  static const double display = 30.0;
+  static const double header = 24.0;
+  static const double heading = 20.0;
+  static const double title = 18.0;
+  static const double subtitle = 16.0;
+  static const double body = 14.0;
+  static const double caption = 12.0;
+  static const double overline = 11.0;
+
+  static TextTheme textTheme() => const TextTheme(
+        displaySmall: TextStyle(fontSize: display, fontWeight: FontWeight.w700, height: 1.25),
+        headlineMedium: TextStyle(fontSize: header, fontWeight: FontWeight.w700, height: 1.25),
+        headlineSmall: TextStyle(fontSize: heading, fontWeight: FontWeight.w600, height: 1.25),
+        titleLarge: TextStyle(fontSize: title, fontWeight: FontWeight.w600, height: 1.25),
+        titleMedium: TextStyle(fontSize: subtitle, fontWeight: FontWeight.w500, height: 1.5),
+        bodyLarge: TextStyle(fontSize: subtitle, fontWeight: FontWeight.w400, height: 1.5),
+        bodyMedium: TextStyle(fontSize: body, fontWeight: FontWeight.w400, height: 1.5),
+        bodySmall: TextStyle(fontSize: caption, fontWeight: FontWeight.w400, height: 1.5),
+        labelSmall: TextStyle(fontSize: overline, fontWeight: FontWeight.w600, height: 1.25),
+      );
+}
+
 class KauiTheme {
   static ThemeData light() => ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: KauiColors.primary),
+        textTheme: KauiTypography.textTheme(),
         inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
       );
 
@@ -29,6 +53,7 @@ class KauiTheme {
         useMaterial3: true,
         brightness: Brightness.dark,
         colorScheme: ColorScheme.fromSeed(seedColor: KauiColors.primary, brightness: Brightness.dark),
+        textTheme: KauiTypography.textTheme(),
       );
 }
 

@@ -72,7 +72,7 @@
   border-radius: var(--k-radius-md, .375rem);
   color: var(--k-text-muted, #64748b);
   text-decoration: none;
-  font-size: 0.8125rem;
+  font-size: var(--k-size-base);
   transition: background-color .15s, color .15s;
 
   [data-kaui-icon],

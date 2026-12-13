@@ -996,7 +996,7 @@ pre.demo-code {
 .demo-sidebar__body::-webkit-scrollbar { width: .35rem; }
 .demo-sidebar__body::-webkit-scrollbar-thumb { background: var(--k-color-neutral-300, #cbd5e1); border-radius: 999px; }
 .demo-sidebar__nav { display: flex; flex-direction: column; gap: .25rem; }
-.demo-sidebar__link { display: flex; align-items: center; gap: .7rem; padding: .7rem .75rem; border-radius: var(--k-radius-md, .375rem); color: var(--k-text-muted, #64748b); text-decoration: none; font-size: 0.8125rem; transition: background-color .15s, color .15s; }
+.demo-sidebar__link { display: flex; align-items: center; gap: .7rem; padding: .7rem .75rem; border-radius: var(--k-radius-md, .375rem); color: var(--k-text-muted, #64748b); text-decoration: none; font-size: var(--k-size-base, 0.875rem); transition: background-color .15s, color .15s; }
 .demo-sidebar__link:hover, .demo-sidebar__link.is-active { color: var(--k-primary, #2563eb); background: var(--k-color-primary-50, #eff6ff); }
 .demo-sidebar__group { display: flex; flex-direction: column; gap: .25rem; }
 .demo-sidebar__group + .demo-sidebar__group { margin-top: .85rem; }

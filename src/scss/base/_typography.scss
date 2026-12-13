@@ -16,30 +16,35 @@ h6 {
 }
 
 h1 {
-  font-size: var(--k-size-4xl);
+  font-size: var(--k-size-display);
 }
 
 h2 {
-  font-size: var(--k-size-3xl);
+  font-size: var(--k-size-header);
 }
 
 h3 {
-  font-size: var(--k-size-2xl);
+  font-size: var(--k-size-heading);
+  font-weight: var(--k-weight-semibold);
 }
 
 h4 {
-  font-size: var(--k-size-xl);
+  font-size: var(--k-size-title);
+  font-weight: var(--k-weight-semibold);
 }
 
 h5 {
-  font-size: var(--k-size-lg);
+  font-size: var(--k-size-subtitle);
+  font-weight: var(--k-weight-medium);
 }
 
 h6 {
-  font-size: var(--k-size-base);
+  font-size: var(--k-size-body);
+  font-weight: var(--k-weight-semibold);
 }
 
 p {
+  font-size: var(--k-size-body);
   margin-bottom: var(--k-spacing-4);
   line-height: var(--k-line-height-base);
 
@@ -110,7 +115,7 @@ blockquote {
 }
 
 small {
-  font-size: var(--k-size-sm);
+  font-size: var(--k-size-caption);
   color: var(--k-text-muted);
 }
 
@@ -118,4 +123,66 @@ hr {
   border: 0;
   border-top: 1px solid var(--k-border);
   margin: var(--k-spacing-6) 0;
+}
+
+// Stepped Semantic Typography Hierarchy (centered on 14px / 0.875rem body)
+.k-display,
+.k-header,
+.k-heading,
+.k-title {
+  font-family: var(--k-font-sans);
+  line-height: var(--k-line-height-tight);
+  color: var(--k-text);
+  margin: 0;
+}
+
+.k-display {
+  font-size: var(--k-size-display);
+  font-weight: var(--k-weight-bold);
+}
+
+.k-header {
+  font-size: var(--k-size-header);
+  font-weight: var(--k-weight-bold);
+}
+
+.k-heading {
+  font-size: var(--k-size-heading);
+  font-weight: var(--k-weight-semibold);
+}
+
+.k-title {
+  font-size: var(--k-size-title);
+  font-weight: var(--k-weight-semibold);
+}
+
+.k-subtitle {
+  margin: 0;
+  font-size: var(--k-size-subtitle);
+  font-weight: var(--k-weight-medium);
+  line-height: var(--k-line-height-base);
+  color: var(--k-text-muted);
+}
+
+.k-body {
+  font-size: var(--k-size-body);
+  font-weight: var(--k-weight-normal);
+  line-height: var(--k-line-height-base);
+  color: var(--k-text);
+}
+
+.k-caption {
+  font-size: var(--k-size-caption);
+  font-weight: var(--k-weight-normal);
+  line-height: var(--k-line-height-base);
+  color: var(--k-text-muted);
+}
+
+.k-overline {
+  font-size: var(--k-size-overline);
+  font-weight: var(--k-weight-semibold);
+  line-height: var(--k-line-height-tight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--k-text-muted);
 }
