@@ -143,7 +143,7 @@ describe('M3 Adversarial Stress Suite: Buttons & Forms', () => {
       const lgRules = extractRule(cssContent, /\.k-btn--lg\b/);
       assert.ok(lgRules.length > 0, '.k-btn--lg must exist');
       const lgDecls = lgRules.map(r => r.declarations).join('; ');
-      assert.ok(lgDecls.includes('--k-btn-padding-y: var(--k-spacing-3)'), '.k-btn--lg padding-y check');
+      assert.ok(lgDecls.includes('--k-btn-padding-y: var(--k-spacing-2)'), '.k-btn--lg padding-y check');
       assert.ok(lgDecls.includes('--k-btn-padding-x: var(--k-spacing-6)'), '.k-btn--lg padding-x check');
       assert.ok(lgDecls.includes('--k-btn-font-size: var(--k-size-lg)'), '.k-btn--lg font-size check');
       assert.ok(lgDecls.includes('--k-btn-radius: var(--k-radius-lg)'), '.k-btn--lg radius check');
@@ -172,7 +172,7 @@ describe('M3 Adversarial Stress Suite: Buttons & Forms', () => {
       const labelRules = extractRule(cssContent, /\.k-form-label\b/);
       assert.ok(labelRules.length > 0, '.k-form-label must exist');
       const labelDecls = labelRules.map(r => r.declarations).join('; ');
-      assert.match(labelDecls, /margin-bottom:\s*var\(--k-spacing-1\)/, 'Form label must have subtle spacing');
+      assert.match(labelDecls, /margin-bottom:\s*var\(--k-spacing-2\)/, 'Form label must have clear spacing');
     });
 
     it('3.2 .k-input, .k-select, and .k-textarea share standard geometry and custom property defaults', () => {

@@ -534,12 +534,15 @@ describe('Tier 1: Feature Coverage (Isolated Happy Path)', () => {
         '.k-btn--danger variant must exist');
     });
 
-    it('9.6 Button sizing classes (.k-btn--sm, .k-btn--lg, .k-btn--block) are emitted', (t) => {
+    it('9.6 Button sizing classes (.k-btn--sm, .k-btn--lg, .k-btn--block) are emitted with compact balanced heights', (t) => {
       if (!checkBuildReady(t)) return;
       if (!hasButtons()) { t.skip('Buttons scheduled for M3'); return; }
       assert.ok(cssContent.includes('.k-btn--sm'), '.k-btn--sm must exist');
       assert.ok(cssContent.includes('.k-btn--lg'), '.k-btn--lg must exist');
       assert.ok(cssContent.includes('.k-btn--block'), '.k-btn--block must exist');
+      assert.match(cssContent, /\.k-btn\s*\{[^}]*min-height:\s*2\.25rem/, '.k-btn must use min-height: 2.25rem');
+      assert.match(cssContent, /\.k-btn--sm\s*\{[^}]*min-height:\s*1\.875rem/, '.k-btn--sm must use min-height: 1.875rem');
+      assert.match(cssContent, /\.k-btn--lg\s*\{[^}]*min-height:\s*2\.625rem/, '.k-btn--lg must use min-height: 2.625rem');
     });
   });
 
@@ -550,12 +553,16 @@ describe('Tier 1: Feature Coverage (Isolated Happy Path)', () => {
       if (!hasForms()) { t.skip('Forms scheduled for M3'); return; }
       assert.ok(cssContent.includes('.k-form-group'), '.k-form-group must exist');
       assert.ok(cssContent.includes('.k-form-label'), '.k-form-label must exist');
+      assert.match(cssContent, /\.k-form-label\s*\{[^}]*margin-bottom:\s*var\(--k-spacing-2\)/,
+        '.k-form-label must use margin-bottom: var(--k-spacing-2)');
     });
 
     it('10.2 .k-input text control with border, padding, and focus ring', (t) => {
       if (!checkBuildReady(t)) return;
       if (!hasForms()) { t.skip('Forms scheduled for M3'); return; }
       assert.ok(cssContent.includes('.k-input'), '.k-input must exist');
+      assert.match(cssContent, /\.k-input,\s*\.k-select,\s*\.k-textarea\s*\{[^}]*min-height:\s*2\.25rem/,
+        '.k-input/.k-select/.k-textarea must use min-height: 2.25rem');
     });
 
     it('10.3 .k-select dropdown has normalized appearance and custom chevron', (t) => {
@@ -1214,16 +1221,16 @@ describe('Tier 2: Boundary, Corner & Residual Cases', () => {
       assert.match(cssContent, /\.k-card__header[^{]*\{[^}]*padding:/, '.k-card__header must declare padding');
     });
 
-    it('2.11.6 Card and modal header/footer heights use compact 2.75rem sizing and harmonic padding', (t) => {
+    it('2.11.6 Card and modal header/footer heights use compact 2.5rem sizing and harmonic padding', (t) => {
       if (!checkBuildReady(t)) return;
       if (!hasCards()) { t.skip('Cards scheduled for M4'); return; }
-      assert.equal(getVarValue(cssContent, '--k-card-header-height'), '2.75rem');
-      assert.equal(getVarValue(cssContent, '--k-card-footer-height'), '2.75rem');
-      assert.equal(getVarValue(cssContent, '--k-modal-header-height'), '2.75rem');
-      assert.equal(getVarValue(cssContent, '--k-modal-footer-height'), '2.75rem');
-      assert.match(cssContent, /\.k-card__header[^{]*\{[^}]*padding:\s*var\(--k-spacing-2\)\s+var\(--k-spacing-4\)/);
-      assert.match(cssContent, /\.k-card__footer[^{]*\{[^}]*padding:\s*var\(--k-spacing-2\)\s+var\(--k-spacing-4\)/);
-      assert.match(cssContent, /\.k-modal__header[^{]*\{[^}]*padding:\s*var\(--k-spacing-2\)\s+var\(--k-spacing-4\)/);
+      assert.equal(getVarValue(cssContent, '--k-card-header-height'), '2.5rem');
+      assert.equal(getVarValue(cssContent, '--k-card-footer-height'), '2.5rem');
+      assert.equal(getVarValue(cssContent, '--k-modal-header-height'), '2.5rem');
+      assert.equal(getVarValue(cssContent, '--k-modal-footer-height'), '2.5rem');
+      assert.match(cssContent, /\.k-card__header[^{]*\{[^}]*padding:\s*0\.375rem\s+var\(--k-spacing-4\)/);
+      assert.match(cssContent, /\.k-card__footer[^{]*\{[^}]*padding:\s*0\.375rem\s+var\(--k-spacing-4\)/);
+      assert.match(cssContent, /\.k-modal__header[^{]*\{[^}]*padding:\s*0\.375rem\s+var\(--k-spacing-4\)/);
     });
   });
 
@@ -1707,6 +1714,10 @@ describe('Tier 5: Modal & Confirm Contracts', () => {
         this._attrs = new Map();
         this._listeners = new Map();
         this._textContent = '';
+        this.value = '';
+        this.hidden = false;
+        this.selected = false;
+        this.multiple = this.hasAttribute('multiple');
         this.disabled = false;
         this.isContentEditable = false;
         this.style = {};
@@ -1724,6 +1735,8 @@ describe('Tier 5: Modal & Confirm Contracts', () => {
         this._attrs.set(name, str);
         if (name === 'class') this.classList._sync(str);
         if (name === 'disabled') this.disabled = true;
+        if (name === 'multiple') this.multiple = true;
+        if (name === 'value') this.value = str;
       }
       getAttribute(name) {
         return this._attrs.has(name) ? this._attrs.get(name) : null;
@@ -1789,7 +1802,7 @@ describe('Tier 5: Modal & Confirm Contracts', () => {
         while (cur) {
           const list = cur._listeners.get(event.type) || [];
           for (const fn of list) fn.call(cur, event);
-          if (!event.bubbles) break;
+          if (!event.bubbles || event._stopped) break;
           cur = cur.parentElement;
         }
         return !event.defaultPrevented;
@@ -1800,7 +1813,9 @@ describe('Tier 5: Modal & Confirm Contracts', () => {
           target: this,
           bubbles: true,
           defaultPrevented: false,
-          preventDefault() { this.defaultPrevented = true; }
+          _stopped: false,
+          preventDefault() { this.defaultPrevented = true; },
+          stopPropagation() { this._stopped = true; }
         });
       }
       blur() {
@@ -2026,5 +2041,373 @@ describe('Tier 5: Modal & Confirm Contracts', () => {
     assert.doesNotMatch(confirmHtml, /k-confirm__header|k-modal__header/, 'demo/confirm.html must not render modal header');
     assert.match(confirmHtml, /class="k-confirm__icon"[\s\S]*class="k-confirm__title"[\s\S]*class="k-confirm__message"/);
     assert.match(confirmHtml, /class="k-confirm__footer"[\s\S]*?k-btn--outline[\s\S]*?k-btn--(?:primary|warning|danger)/);
+  });
+});
+
+// ============================================================================
+// TIER 6: DROPDOWN-SELECT RUNTIME & DEMO CONTRACTS
+// ============================================================================
+
+describe('Tier 6: Dropdown-Select Runtime & Demo Contracts', () => {
+  function createDropdownRuntime() {
+    class MockClassList {
+      constructor(el) {
+        this.el = el;
+        this.set = new Set();
+      }
+      _sync(str) {
+        this.set = new Set(String(str || '').split(/\s+/).filter(Boolean));
+      }
+      add(...tokens) {
+        for (const t of tokens) if (t) this.set.add(t);
+        this.el._attrs.set('class', Array.from(this.set).join(' '));
+      }
+      remove(...tokens) {
+        for (const t of tokens) this.set.delete(t);
+        this.el._attrs.set('class', Array.from(this.set).join(' '));
+      }
+      toggle(token, force) {
+        const shouldAdd = force !== undefined ? Boolean(force) : !this.set.has(token);
+        if (shouldAdd) this.add(token);
+        else this.remove(token);
+        return shouldAdd;
+      }
+      contains(token) {
+        return this.set.has(token);
+      }
+    }
+
+    function matchesSimple(el, selector) {
+      return selector.split(',').map((s) => s.trim()).filter(Boolean).some((sel) => {
+        if (sel.startsWith('#')) return el.id === sel.slice(1);
+        const tagMatch = sel.match(/^[a-zA-Z0-9_-]+/);
+        if (tagMatch && el.tagName !== tagMatch[0].toUpperCase()) return false;
+        const classMatches = sel.match(/\.[a-zA-Z0-9_-]+/g) || [];
+        for (const cm of classMatches) {
+          if (!el.classList.contains(cm.slice(1))) return false;
+        }
+        const attrMatches = sel.match(/\[[^\]]+\]/g) || [];
+        for (const am of attrMatches) {
+          const inner = am.slice(1, -1);
+          const eqIdx = inner.indexOf('=');
+          if (eqIdx === -1) {
+            if (!el.hasAttribute(inner)) return false;
+          } else {
+            const k = inner.slice(0, eqIdx).trim();
+            const v = inner.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+            if (el.getAttribute(k) !== v) return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    class MockElement {
+      constructor(tagName, attrs = {}) {
+        this.tagName = String(tagName || 'DIV').toUpperCase();
+        this.children = [];
+        this.parentElement = null;
+        this._attrs = new Map();
+        this._listeners = new Map();
+        this._textContent = '';
+        this.value = '';
+        this.hidden = false;
+        this.selected = false;
+        this.multiple = false;
+        this.disabled = false;
+        this.dataset = {};
+        this.style = {};
+        this.classList = new MockClassList(this);
+        for (const [k, v] of Object.entries(attrs)) {
+          this.setAttribute(k, v);
+        }
+      }
+      get id() { return this.getAttribute('id') || ''; }
+      set id(val) { this.setAttribute('id', val); }
+      get textContent() { return this._textContent; }
+      set textContent(val) { this._textContent = String(val); }
+      get options() {
+        return this.children.filter((c) => c.tagName === 'OPTION');
+      }
+      setAttribute(name, value) {
+        const str = String(value);
+        this._attrs.set(name, str);
+        if (name === 'class') this.classList._sync(str);
+        if (name === 'disabled') this.disabled = true;
+        if (name === 'multiple') this.multiple = true;
+        if (name === 'value') this.value = str;
+      }
+      getAttribute(name) {
+        return this._attrs.has(name) ? this._attrs.get(name) : null;
+      }
+      hasAttribute(name) {
+        return this._attrs.has(name);
+      }
+      removeAttribute(name) {
+        this._attrs.delete(name);
+        if (name === 'disabled') this.disabled = false;
+        if (name === 'multiple') this.multiple = false;
+        if (name === 'class') this.classList._sync('');
+      }
+      appendChild(child) {
+        child.parentElement = this;
+        this.children.push(child);
+        return child;
+      }
+      matches(selector) {
+        return matchesSimple(this, selector);
+      }
+      closest(selector) {
+        let cur = this;
+        while (cur) {
+          if (typeof cur.matches === 'function' && cur.matches(selector)) return cur;
+          cur = cur.parentElement;
+        }
+        return null;
+      }
+      contains(node) {
+        let cur = node;
+        while (cur) {
+          if (cur === this) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+      querySelectorAll(selector) {
+        const results = [];
+        const walk = (node) => {
+          for (const child of node.children) {
+            if (child.matches(selector)) results.push(child);
+            walk(child);
+          }
+        };
+        walk(this);
+        return results;
+      }
+      querySelector(selector) {
+        return this.querySelectorAll(selector)[0] || null;
+      }
+      addEventListener(type, fn) {
+        if (!this._listeners.has(type)) this._listeners.set(type, []);
+        this._listeners.get(type).push(fn);
+      }
+      dispatchEvent(event) {
+        if (!event.target) event.target = this;
+        let cur = this;
+        while (cur) {
+          const list = cur._listeners.get(event.type) || [];
+          for (const fn of list) fn.call(cur, event);
+          if (!event.bubbles || event._stopped) break;
+          cur = cur.parentElement;
+        }
+        return !event.defaultPrevented;
+      }
+      click() {
+        this.dispatchEvent({
+          type: 'click',
+          target: this,
+          bubbles: true,
+          defaultPrevented: false,
+          _stopped: false,
+          preventDefault() { this.defaultPrevented = true; },
+          stopPropagation() { this._stopped = true; }
+        });
+      }
+      focus() {
+        doc.activeElement = this;
+      }
+      getBoundingClientRect() {
+        return { top: 100, bottom: 136, left: 20, right: 220, width: 200, height: 36 };
+      }
+    }
+
+    const docListeners = new Map();
+    const root = new MockElement('HTML');
+    const body = new MockElement('BODY');
+    root.appendChild(body);
+    const doc = {
+      readyState: 'complete',
+      documentElement: root,
+      body,
+      activeElement: body,
+      createElement(tag) { return new MockElement(tag); },
+      querySelector(sel) { return root.querySelector(sel); },
+      querySelectorAll(sel) { return root.querySelectorAll(sel); },
+      addEventListener(type, fn) {
+        if (!docListeners.has(type)) docListeners.set(type, []);
+        docListeners.get(type).push(fn);
+      },
+      dispatchEvent(event) {
+        const list = docListeners.get(event.type) || [];
+        for (const fn of list) fn.call(doc, event);
+      }
+    };
+    root.parentElement = { _listeners: docListeners, parentElement: null };
+
+    const sandbox = {
+      document: doc,
+      window: null,
+      Event: class {
+        constructor(type, init = {}) {
+          this.type = type;
+          this.bubbles = Boolean(init.bubbles);
+        }
+      },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      matchMedia: () => ({ matches: false, addEventListener: () => {} }),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      requestAnimationFrame: (cb) => setTimeout(cb, 0),
+      setTimeout,
+      clearTimeout
+    };
+    sandbox.window = sandbox;
+    const scriptCode = fs.readFileSync(path.resolve('dist/kaui.js'), 'utf8');
+    vm.runInNewContext(scriptCode, sandbox);
+    return { doc, MockElement, Kaui: sandbox.Kaui };
+  }
+
+  function buildDropdown(MockElement, { searchable = false, multiple = false, placeholder = 'Select...', options = [] } = {}) {
+    const attrs = { class: 'k-dropdown k-dropdown-select', 'data-k-dropdown-select': '' };
+    if (searchable) attrs['data-k-searchable'] = 'true';
+    if (multiple) attrs['data-k-multiple'] = 'true';
+    if (placeholder) attrs['data-k-placeholder'] = placeholder;
+
+    const container = new MockElement('div', attrs);
+    const select = new MockElement('select', multiple ? { class: 'k-select k-d-none', multiple: '' } : { class: 'k-select k-d-none' });
+    const toggle = new MockElement('button', { type: 'button', class: 'k-input k-dropdown__toggle', 'aria-expanded': 'false' });
+    const valueSpan = new MockElement('span', { class: 'k-dropdown__value is-placeholder' });
+    valueSpan.textContent = placeholder;
+    toggle.appendChild(valueSpan);
+
+    const menu = new MockElement('div', { class: 'k-dropdown__menu', role: 'listbox' });
+    let searchInput = null;
+    if (searchable) {
+      const searchBox = new MockElement('div', { class: 'k-dropdown__search' });
+      searchInput = new MockElement('input', { type: 'text', class: 'k-input k-dropdown__search-input', 'data-k-dropdown-search': '' });
+      searchBox.appendChild(searchInput);
+      menu.appendChild(searchBox);
+    }
+
+    const items = options.map((opt) => {
+      const optionEl = new MockElement('option', { value: opt.value });
+      optionEl.textContent = opt.label;
+      select.appendChild(optionEl);
+      const itemEl = new MockElement('button', { type: 'button', class: 'k-dropdown__item', 'data-value': opt.value });
+      itemEl.textContent = opt.label;
+      menu.appendChild(itemEl);
+      return itemEl;
+    });
+
+    container.appendChild(select);
+    container.appendChild(toggle);
+    container.appendChild(menu);
+    return { container, select, toggle, valueSpan, menu, searchInput, items };
+  }
+
+  it('6.1 JS Runtime: single-select dropdown opens, filters diacritics, selects, closes others, and is idempotent on re-init', () => {
+    const { doc, MockElement, Kaui } = createDropdownRuntime();
+
+    const dd1 = buildDropdown(MockElement, {
+      searchable: true,
+      placeholder: 'Select country...',
+      options: [
+        { value: 'vn', label: 'Việt Nam' },
+        { value: 'us', label: 'United States' },
+        { value: 'jp', label: 'Japan' }
+      ]
+    });
+    const dd2 = buildDropdown(MockElement, {
+      placeholder: 'Select region...',
+      options: [
+        { value: 'north', label: 'Northern region' },
+        { value: 'south', label: 'Southern region' }
+      ]
+    });
+    doc.body.appendChild(dd1.container);
+    doc.body.appendChild(dd2.container);
+
+    // Calling Kaui.init() twice must not double-bind toggle handlers
+    Kaui.init();
+    Kaui.init();
+
+    // Open dd1
+    dd1.toggle.click();
+    assert.equal(dd1.container.classList.contains('is-open'), true, 'Dropdown must open on first click');
+    assert.equal(dd1.toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(doc.activeElement, dd1.searchInput, 'Searchable dropdown focuses search input on open');
+
+    // Search with ASCII / diacritic folding
+    dd1.searchInput.value = 'viet';
+    dd1.searchInput.dispatchEvent({ type: 'input', bubbles: true });
+    assert.equal(dd1.items[0].hidden, false, 'Việt Nam matches "viet"');
+    assert.equal(dd1.items[1].hidden, true, 'United States is hidden');
+    assert.equal(dd1.items[2].hidden, true, 'Japan is hidden');
+
+    // Opening dd2 closes dd1
+    dd2.toggle.click();
+    assert.equal(dd2.container.classList.contains('is-open'), true, 'dd2 opens');
+    assert.equal(dd1.container.classList.contains('is-open'), false, 'dd1 closes when dd2 opens');
+
+    // Selecting an item updates value display, hidden select, fires change, and closes menu
+    let changeCount = 0;
+    dd2.select.addEventListener('change', () => { changeCount += 1; });
+    dd2.items[0].click();
+    assert.equal(dd2.valueSpan.textContent, 'Northern region');
+    assert.equal(dd2.valueSpan.classList.contains('is-placeholder'), false);
+    assert.equal(dd2.select.value, 'north');
+    assert.equal(changeCount, 1);
+    assert.equal(dd2.container.classList.contains('is-open'), false);
+  });
+
+  it('6.2 JS Runtime: multi-select dropdown toggles multiple items while staying open and restores placeholder when cleared', () => {
+    const { doc, MockElement, Kaui } = createDropdownRuntime();
+
+    const dd = buildDropdown(MockElement, {
+      multiple: true,
+      placeholder: 'Select notification types...',
+      options: [
+        { value: 'email', label: 'Email' },
+        { value: 'sms', label: 'SMS' },
+        { value: 'push', label: 'Push notification' }
+      ]
+    });
+    doc.body.appendChild(dd.container);
+    Kaui.init();
+
+    dd.toggle.click();
+    assert.equal(dd.container.classList.contains('is-open'), true);
+
+    dd.items[0].click();
+    dd.items[1].click();
+    assert.equal(dd.container.classList.contains('is-open'), true, 'Multi-select menu stays open after item clicks');
+    assert.equal(dd.valueSpan.textContent, 'Email, SMS');
+    assert.equal(dd.valueSpan.classList.contains('is-placeholder'), false);
+    assert.equal(dd.select.options[0].selected, true);
+    assert.equal(dd.select.options[1].selected, true);
+    assert.equal(dd.select.options[2].selected, false);
+
+    // Deselect both items -> reverts to placeholder
+    dd.items[0].click();
+    dd.items[1].click();
+    assert.equal(dd.valueSpan.textContent, 'Select notification types...');
+    assert.equal(dd.valueSpan.classList.contains('is-placeholder'), true);
+
+    // Outside click closes dropdown
+    doc.body.click();
+    assert.equal(dd.container.classList.contains('is-open'), false);
+  });
+
+  it('6.3 Demo HTML & JS: forms.html has clean dropdown markup and demo.js does not duplicate [data-k-dropdown-select] bindings', () => {
+    const formsHtml = fs.readFileSync(path.resolve('demo/forms.html'), 'utf8');
+    const demoJs = fs.readFileSync(path.resolve('demo/demo.js'), 'utf8');
+
+    assert.doesNotMatch(formsHtml, /data-k-k-multiple/, 'demo/forms.html must not contain data-k-k-multiple typo');
+    assert.doesNotMatch(
+      formsHtml,
+      /<div class="demo-section-header">[\s\S]*?data-k-dropdown-select[\s\S]*?<\/div>\s*<div class="k-grid/,
+      'demo/forms.html must not have a stray dropdown inside .demo-section-header'
+    );
+    assert.doesNotMatch(demoJs, /function initDropdownSelects\b/, 'demo/demo.js must not duplicate initDropdownSelects');
   });
 });
