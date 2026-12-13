@@ -187,11 +187,11 @@
     }
 
     tr {
-      height: 3.5rem;
+      height: 3.125rem;
     }
 
     thead tr {
-      height: 3rem;
+      height: 2.625rem;
     }
 
     th,
@@ -224,7 +224,7 @@
 
   th,
   td {
-    padding: var(--k-spacing-3);
+    padding: 0.625rem var(--k-spacing-3);
     border-bottom: 1px solid var(--k-table-border);
     text-align: left;
     vertical-align: middle;
@@ -288,7 +288,7 @@
 
     th,
     td {
-      padding: var(--k-spacing-2);
+      padding: 0.375rem var(--k-spacing-2);
       font-size: var(--k-size-sm);
     }
   }
@@ -303,7 +303,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--k-spacing-3);
-    padding: var(--k-spacing-3);
+    padding: 0.625rem var(--k-spacing-3);
     border-bottom: 1px solid var(--k-table-border);
     background-color: var(--k-table-bg);
   }
@@ -472,7 +472,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--k-spacing-3);
-    padding: var(--k-spacing-3) var(--k-spacing-4);
+    padding: 0.625rem var(--k-spacing-4);
     border-top: 1px solid var(--k-table-border);
     background-color: var(--k-table-bg);
     color: var(--k-text-muted);
@@ -514,8 +514,8 @@
 
     .k-input {
       width: 3.25rem;
-      height: 1.875rem;
-      min-height: 1.875rem;
+      height: 1.75rem;
+      min-height: 1.75rem;
       padding: 0 var(--k-spacing-2);
       text-align: center;
       font-size: var(--k-size-base);
@@ -540,8 +540,8 @@
 
     .k-input {
       width: 3.25rem;
-      height: 1.875rem;
-      min-height: 1.875rem;
+      height: 1.75rem;
+      min-height: 1.75rem;
       padding: 0 var(--k-spacing-2);
       text-align: center;
       font-size: var(--k-size-base);

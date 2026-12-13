@@ -175,9 +175,9 @@ function main() {
           `## ${nextVersion}`,
           '',
           `- Synchronized with KAUI CSS Kit v${nextVersion}.`,
-          '- Upgraded typography scale tokens `--k-size-xs` to 12px (0.75rem) and `--k-size-sm` to 13px (0.8125rem) for improved Vietnamese legibility (`caption` 13px, `overline` 12px).',
-          '- Upgraded primary UI labels, tables, modals, cards, navbars, toasts, dropdowns, popovers, breadcrumbs, and pagination to 14px (`--k-size-base`), and form hints/feedback, picker controls, and chart labels to 12–13px.',
-          '- Updated Flutter `KauiTypography` (`caption` 13.0, `overline` 12.0) and multi-platform token outputs.',
+          '- Compacted component heights across buttons, form controls, cards, modals, tables, navbar, sidebar, tabs, accordions, pagination, alerts, and code areas to harmonize with 14px base typography.',
+          '- Increased form label-to-input spacing (`margin-bottom: var(--k-spacing-2)`) and floating label top padding for clearer visual separation.',
+          '- Fixed `[data-k-dropdown-select]` interaction by consolidating single-select, multi-select, diacritic-insensitive search, keyboard navigation, and idempotent initialization in `kaui.js` and removing duplicate demo handlers.',
           ''
         ].join('\n');
         pubChangelog = `${changelogNotes}\n` + pubChangelog;
