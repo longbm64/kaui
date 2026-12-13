@@ -1,5 +1,5 @@
 /*!
- * KAUI CSS Kit v1.1.22
+ * KAUI CSS Kit v1.1.23
  * Copyright (c) 2026 KAUI Contributors
  * License: KAUI Personal / Non-Commercial License (contact@filekat.com)
  * Official Website: https://kaui.filekat.com
@@ -140,78 +140,185 @@
     });
   }
 
-  // 3. Modal Dialogs (.k-modal)
+  // 3. Modal & Confirm Dialogs (.k-modal, .k-confirm)
+  var modalsInitialized = false;
+
   function initModals() {
+    var OVERLAY_SELECTOR = '.k-modal, .k-confirm';
+    var OPEN_OVERLAY_SELECTOR = '.k-modal.is-open, .k-confirm.is-open';
+
+    function normalizeConfirmMessages(root) {
+      var scope = root || document;
+      if (!scope || typeof scope.querySelectorAll !== 'function') return;
+      scope.querySelectorAll('.k-confirm__message').forEach(function (el) {
+        if (!el.children.length && !String(el.textContent || '').trim()) {
+          el.textContent = '';
+        }
+      });
+    }
+
+    function getTopmostOpenOverlay() {
+      var openOverlays = document.querySelectorAll(OPEN_OVERLAY_SELECTOR);
+      return openOverlays.length ? openOverlays[openOverlays.length - 1] : null;
+    }
+
+    function openOverlay(overlay, trigger) {
+      if (!overlay) return;
+      var activeTrigger = trigger || (document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null);
+      if (activeTrigger && typeof activeTrigger.blur === 'function') activeTrigger.blur();
+      normalizeConfirmMessages(overlay);
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeOverlay(overlay, reason) {
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      if (typeof CustomEvent === 'function' && typeof overlay.dispatchEvent === 'function') {
+        overlay.dispatchEvent(new CustomEvent('k:modal:close', {
+          bubbles: true,
+          detail: { reason: reason || 'dismiss' }
+        }));
+      }
+    }
+
+    function isEnabledButton(btn) {
+      return !!(
+        btn &&
+        !btn.disabled &&
+        !btn.hasAttribute('disabled') &&
+        !btn.classList.contains('is-disabled')
+      );
+    }
+
+    function findConfirmButton(overlay) {
+      if (!overlay) return null;
+      var explicitBtns = overlay.querySelectorAll('[data-k-modal-confirm], [data-k-confirm-accept]');
+      for (var i = 0; i < explicitBtns.length; i++) {
+        if (isEnabledButton(explicitBtns[i])) return explicitBtns[i];
+      }
+
+      var footer = overlay.querySelector('.k-modal__footer, .k-confirm__footer');
+      if (!footer) return null;
+
+      var primaryCandidates = footer.querySelectorAll('.k-btn--primary, .k-btn--danger, .k-btn--warning, .k-btn--success');
+      for (var j = 0; j < primaryCandidates.length; j++) {
+        var candidate = primaryCandidates[j];
+        if (
+          isEnabledButton(candidate) &&
+          !candidate.matches('[data-k-modal-dismiss], [data-k-confirm-dismiss], .k-btn--outline')
+        ) {
+          return candidate;
+        }
+      }
+
+      var footerBtns = footer.querySelectorAll('.k-btn');
+      for (var k = footerBtns.length - 1; k >= 0; k--) {
+        var btn = footerBtns[k];
+        if (
+          isEnabledButton(btn) &&
+          !btn.matches('[data-k-modal-dismiss], [data-k-confirm-dismiss], .k-btn--outline')
+        ) {
+          return btn;
+        }
+      }
+
+      return null;
+    }
+
+    normalizeConfirmMessages(document);
+
+    if (modalsInitialized) return;
+    modalsInitialized = true;
+
     document.addEventListener('click', function (e) {
-      var openTrigger = e.target.closest('[data-k-modal-target]');
+      var openTrigger = e.target.closest('[data-k-modal-target], [data-k-confirm-target]');
       if (openTrigger) {
-        var targetId = openTrigger.getAttribute('data-k-modal-target');
-        var modal = document.querySelector(targetId);
-        if (modal) modal.classList.add('is-open');
+        var targetId = openTrigger.getAttribute('data-k-modal-target') || openTrigger.getAttribute('data-k-confirm-target');
+        if (targetId) {
+          var targetOverlay = document.querySelector(targetId);
+          openOverlay(targetOverlay, openTrigger);
+        }
         return;
       }
 
-      var dismissTrigger = e.target.closest('[data-k-modal-dismiss]');
+      var dismissTrigger = e.target.closest('[data-k-modal-dismiss], [data-k-confirm-dismiss], .k-modal__close');
       if (dismissTrigger) {
-        var openModal = dismissTrigger.closest('.k-modal.is-open');
-        if (openModal) openModal.classList.remove('is-open');
+        var openOverlayEl = dismissTrigger.closest(OPEN_OVERLAY_SELECTOR);
+        if (openOverlayEl) closeOverlay(openOverlayEl, 'dismiss');
         return;
       }
 
-      var backdrop = e.target.closest('.k-modal-backdrop');
+      var backdrop = e.target.closest('.k-modal-backdrop, .k-confirm__backdrop');
       if (backdrop) {
-        var backdropModal = backdrop.closest('.k-modal.is-open');
-        if (backdropModal && backdropModal.getAttribute('data-k-backdrop') === 'true') {
-          backdropModal.classList.remove('is-open');
+        var backdropOverlay = backdrop.closest(OPEN_OVERLAY_SELECTOR);
+        if (backdropOverlay && backdropOverlay.getAttribute('data-k-backdrop') === 'true') {
+          closeOverlay(backdropOverlay, 'backdrop');
+        }
+        return;
+      }
+
+      if (e.target && typeof e.target.matches === 'function' && e.target.matches(OPEN_OVERLAY_SELECTOR)) {
+        if (e.target.getAttribute('data-k-backdrop') === 'true') {
+          closeOverlay(e.target, 'backdrop');
         }
       }
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        var openModal = document.querySelector('.k-modal.is-open');
-        if (openModal) {
-          openModal.classList.remove('is-open');
-        }
-      }
-    });
-  }
+      var topOverlay = getTopmostOpenOverlay();
+      if (!topOverlay) return;
 
-  // 3b. Confirm Dialogs (.k-confirm)
-  function initConfirms() {
-    document.addEventListener('click', function (e) {
-      var openTrigger = e.target.closest('[data-k-confirm-target]');
-      if (openTrigger) {
-        var targetId = openTrigger.getAttribute('data-k-confirm-target');
-        var confirm = document.querySelector(targetId);
-        if (confirm) confirm.classList.add('is-open');
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeOverlay(topOverlay, 'escape');
         return;
       }
 
-      var dismissTrigger = e.target.closest('[data-k-confirm-dismiss]');
-      if (dismissTrigger) {
-        var openConfirm = dismissTrigger.closest('.k-confirm.is-open');
-        if (openConfirm) openConfirm.classList.remove('is-open');
-        return;
-      }
-
-      var backdrop = e.target.closest('.k-confirm__backdrop');
-      if (backdrop) {
-        var backdropConfirm = backdrop.closest('.k-confirm.is-open');
-        if (backdropConfirm && backdropConfirm.getAttribute('data-k-backdrop') === 'true') {
-          backdropConfirm.classList.remove('is-open');
+      if (e.key === 'Enter') {
+        if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var active = document.activeElement;
+        if (
+          active &&
+          (
+            active.tagName === 'TEXTAREA' ||
+            active.isContentEditable ||
+            (typeof active.closest === 'function' && active.closest('.k-dropdown.is-open'))
+          )
+        ) {
+          return;
         }
+
+        var confirmBtn = findConfirmButton(topOverlay);
+        if (!confirmBtn) return;
+
+        if (
+          active &&
+          topOverlay.contains(active) &&
+          active !== confirmBtn &&
+          typeof active.matches === 'function' &&
+          active.matches('button, a[href], [role="button"]')
+        ) {
+          return;
+        }
+
+        e.preventDefault();
+        confirmBtn.click();
       }
     });
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        var openConfirm = document.querySelector('.k-confirm.is-open');
-        if (openConfirm) {
-          openConfirm.classList.remove('is-open');
-        }
-      }
-    });
+    Kaui.Modal = {
+      open: function (target, trigger) {
+        var el = typeof target === 'string' ? document.querySelector(target) : target;
+        openOverlay(el, trigger);
+      },
+      close: function (target, reason) {
+        var el = typeof target === 'string' ? document.querySelector(target) : target;
+        closeOverlay(el, reason || 'api');
+      },
+      normalizeConfirmMessages: normalizeConfirmMessages
+    };
   }
 
   // 4. Tabs & Accordions (.k-tabs, .k-accordion)
@@ -1386,7 +1493,6 @@
     initDropdowns();
     initNavbar();
     initModals();
-    initConfirms();
     initTabsAndAccordions();
     initTables();
     initFormInputs();

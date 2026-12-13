@@ -1,5 +1,5 @@
 /*!
- * KAUI CSS Kit v1.1.22
+ * KAUI CSS Kit v1.1.23
  * Copyright (c) 2026 KAUI Contributors
  * License: KAUI Personal / Non-Commercial License (contact@filekat.com)
  * Official Website: https://kaui.filekat.com
@@ -3861,7 +3861,8 @@ hr {
   word-break: break-word !important;
 }
 
-.k-modal-backdrop {
+.k-modal-backdrop,
+.k-confirm__backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--k-z-modal-backdrop, 1040);
@@ -3886,7 +3887,8 @@ hr {
     transform: scale(1) translateY(0);
   }
 }
-.k-modal {
+.k-modal,
+.k-confirm {
   --k-modal-header-height: 2.75rem;
   --k-modal-footer-height: 2.75rem;
   position: fixed;
@@ -3898,21 +3900,25 @@ hr {
   padding: var(--k-spacing-4);
   overflow: hidden;
 }
-.k-modal.is-open {
+.k-modal.is-open,
+.k-confirm.is-open {
   display: flex;
 }
-.k-modal.is-open .k-modal-backdrop {
+.k-modal.is-open .k-modal-backdrop,
+.k-modal.is-open .k-confirm__backdrop,
+.k-confirm.is-open .k-modal-backdrop,
+.k-confirm.is-open .k-confirm__backdrop {
   animation: k-modal-backdrop-fade-in 0.2s ease-out;
 }
-.k-modal.is-open .k-modal__dialog {
+.k-modal.is-open .k-modal__dialog,
+.k-modal.is-open .k-confirm__dialog,
+.k-confirm.is-open .k-modal__dialog,
+.k-confirm.is-open .k-confirm__dialog {
   animation: k-modal-dialog-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.k-modal .k-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--k-z-modal-backdrop, 1040);
-}
-.k-modal__dialog {
+
+.k-modal__dialog,
+.k-confirm__dialog {
   position: relative;
   z-index: var(--k-z-modal, 1050);
   display: flex;
@@ -3925,6 +3931,7 @@ hr {
   border-radius: var(--k-radius-lg);
   box-shadow: var(--k-shadow-xl);
 }
+
 .k-modal__dialog--sm {
   width: min(100%, 24rem);
 }
@@ -3965,7 +3972,7 @@ hr {
   font-size: var(--k-size-lg);
   font-weight: var(--k-weight-semibold, 600);
 }
-.k-modal__header .k-alert__close {
+.k-modal__header .k-alert__close, .k-modal__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3982,43 +3989,16 @@ hr {
   line-height: 1;
   transition: color var(--k-transition-base), background-color var(--k-transition-base);
 }
-.k-modal__header .k-alert__close:hover {
+.k-modal__header .k-alert__close:hover, .k-modal__close:hover {
   color: var(--k-text);
   background-color: var(--k-color-surface-subtle);
 }
-.k-modal__header .k-alert__close:focus-visible {
+.k-modal__header .k-alert__close:focus-visible, .k-modal__close:focus-visible {
   outline: 2px solid var(--k-primary);
   outline-offset: 2px;
 }
-.k-modal__header .k-alert__close svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-.k-modal__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  margin: 0;
-  border: none;
-  border-radius: var(--k-radius-md);
-  background: transparent;
-  color: var(--k-text-muted);
-  cursor: pointer;
-  line-height: 1;
-  transition: color var(--k-transition-base), background-color var(--k-transition-base);
-}
-.k-modal__close:hover {
-  color: var(--k-text);
-  background-color: var(--k-color-surface-subtle);
-}
-.k-modal__close:focus-visible {
-  outline: 2px solid var(--k-primary);
-  outline-offset: 2px;
-}
-.k-modal__close svg,
+.k-modal__header .k-alert__close svg,
+.k-modal__header .k-alert__close i, .k-modal__close svg,
 .k-modal__close i {
   width: 1.125rem;
   height: 1.125rem;
@@ -4043,55 +4023,31 @@ hr {
   padding: var(--k-spacing-4);
 }
 
-.k-confirm {
-  position: fixed;
-  inset: 0;
-  z-index: var(--k-z-modal, 1050);
+.k-confirm__dialog,
+.k-confirm .k-modal__dialog {
+  width: min(100%, 32rem);
+}
+.k-confirm__header,
+.k-confirm .k-modal__header {
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: var(--k-spacing-4);
-  overflow: hidden;
 }
-.k-confirm.is-open {
-  display: flex;
-}
-.k-confirm.is-open .k-confirm__backdrop {
-  animation: k-modal-backdrop-fade-in 0.2s ease-out;
-}
-.k-confirm.is-open .k-confirm__dialog {
-  animation: k-modal-dialog-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.k-confirm__backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--k-z-modal-backdrop, 1040);
-  background: rgba(15, 23, 42, 0.55);
-}
-.k-confirm__dialog {
-  position: relative;
-  z-index: var(--k-z-modal, 1050);
-  display: flex;
-  flex-direction: column;
-  width: min(100%, 26rem);
-  max-height: calc(100vh - 2rem);
-  background-color: var(--k-color-surface);
-  border-radius: var(--k-radius-lg);
-  box-shadow: var(--k-shadow-xl);
-  border: 1px solid var(--k-border);
-  overflow: hidden;
-}
-.k-confirm__body {
+.k-confirm__body,
+.k-confirm .k-modal__body {
   flex: 1 1 auto;
   min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--k-spacing-6) var(--k-spacing-6) var(--k-spacing-4);
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 .k-confirm__icon {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   width: 4rem;
   height: 4rem;
   margin: 0 auto var(--k-spacing-4);
@@ -4119,12 +4075,26 @@ hr {
   color: var(--k-text-muted);
   text-align: center;
 }
-.k-confirm__footer {
+.k-confirm__message:empty {
+  display: none;
+}
+.k-confirm__footer,
+.k-confirm .k-modal__footer {
   display: flex;
+  flex: 0 0 auto;
+  box-sizing: border-box;
   align-items: center;
-  justify-content: space-between;
+  justify-content: stretch;
   gap: var(--k-spacing-3);
   padding: var(--k-spacing-4) var(--k-spacing-6) var(--k-spacing-6);
+  border-top: 0;
+  border-bottom: 0;
+}
+.k-confirm__footer > .k-btn,
+.k-confirm .k-modal__footer > .k-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
 }
 .k-confirm--warning .k-confirm__icon {
   background: var(--k-color-warning-50, rgba(245, 158, 11, 0.15));

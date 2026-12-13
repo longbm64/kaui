@@ -1,7 +1,8 @@
 @use "../abstracts" as *;
 
 // Modal, Toast, Tooltip, Popover, Dropdown
-.k-modal-backdrop {
+.k-modal-backdrop,
+.k-confirm__backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--k-z-modal-backdrop, 1040);
@@ -28,7 +29,8 @@
   }
 }
 
-.k-modal {
+.k-modal,
+.k-confirm {
   --k-modal-header-height: 2.75rem;
   --k-modal-footer-height: 2.75rem;
   position: fixed;
@@ -43,34 +45,35 @@
   &.is-open {
     display: flex;
 
-    .k-modal-backdrop {
+    .k-modal-backdrop,
+    .k-confirm__backdrop {
       animation: k-modal-backdrop-fade-in 0.2s ease-out;
     }
 
-    .k-modal__dialog {
+    .k-modal__dialog,
+    .k-confirm__dialog {
       animation: k-modal-dialog-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
+}
 
-  .k-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: var(--k-z-modal-backdrop, 1040);
-  }
+.k-modal__dialog,
+.k-confirm__dialog {
+  position: relative;
+  z-index: var(--k-z-modal, 1050);
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 32rem);
+  max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  background: var(--k-color-surface);
+  border: 1px solid var(--k-border);
+  border-radius: var(--k-radius-lg);
+  box-shadow: var(--k-shadow-xl);
+}
 
+.k-modal {
   &__dialog {
-    position: relative;
-    z-index: var(--k-z-modal, 1050);
-    display: flex;
-    flex-direction: column;
-    width: min(100%, 32rem);
-    max-height: calc(100vh - 2rem);
-    overflow: hidden;
-    background: var(--k-color-surface);
-    border: 1px solid var(--k-border);
-    border-radius: var(--k-radius-lg);
-    box-shadow: var(--k-shadow-xl);
-
     &--sm {
       width: min(100%, 24rem);
     }
@@ -120,44 +123,12 @@
     }
   }
 
-
-  &__header .k-alert__close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 1.75rem;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    margin: 0;
-    border: none;
-    border-radius: var(--k-radius-md);
-    background: transparent;
-    color: var(--k-text-muted);
-    cursor: pointer;
-    line-height: 1;
-    transition: color var(--k-transition-base), background-color var(--k-transition-base);
-
-    &:hover {
-      color: var(--k-text);
-      background-color: var(--k-color-surface-subtle);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--k-primary);
-      outline-offset: 2px;
-    }
-
-    svg {
-      width: 1.125rem;
-      height: 1.125rem;
-    }
-  }
-
+  &__header .k-alert__close,
   &__close {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 1.75rem;
     width: 1.75rem;
     height: 1.75rem;
     padding: 0;
@@ -187,7 +158,6 @@
     }
   }
 
-
   &__footer {
     min-height: var(--k-modal-footer-height);
     justify-content: flex-end;
@@ -212,56 +182,30 @@
 }
 
 // ==========================================================================
-// Confirm Component (.k-confirm) — Independent Dialog for Confirmations
+// Confirm Component (.k-confirm) — Inherits .k-modal base (single medium size,
+// no header, 3-line centered body, equal-width 2-button footer)
 // ==========================================================================
 .k-confirm {
-  position: fixed;
-  inset: 0;
-  z-index: var(--k-z-modal, 1050);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: var(--k-spacing-4);
-  overflow: hidden;
-
-  &.is-open {
-    display: flex;
-
-    .k-confirm__backdrop {
-      animation: k-modal-backdrop-fade-in 0.2s ease-out;
-    }
-
-    .k-confirm__dialog {
-      animation: k-modal-dialog-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+  &__dialog,
+  .k-modal__dialog {
+    width: min(100%, 32rem);
   }
 
-  &__backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: var(--k-z-modal-backdrop, 1040);
-    background: rgba(15, 23, 42, 0.55);
+  &__header,
+  .k-modal__header {
+    display: none;
   }
 
-  &__dialog {
-    position: relative;
-    z-index: var(--k-z-modal, 1050);
-    display: flex;
-    flex-direction: column;
-    width: min(100%, 26rem);
-    max-height: calc(100vh - 2rem);
-    background-color: var(--k-color-surface);
-    border-radius: var(--k-radius-lg);
-    box-shadow: var(--k-shadow-xl);
-    border: 1px solid var(--k-border);
-    overflow: hidden;
-  }
-
-  &__body {
+  &__body,
+  .k-modal__body {
     flex: 1 1 auto;
     min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--k-spacing-6) var(--k-spacing-6) var(--k-spacing-4);
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
   }
 
@@ -269,6 +213,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     width: 4rem;
     height: 4rem;
     margin: 0 auto var(--k-spacing-4);
@@ -298,14 +243,29 @@
     line-height: var(--k-line-height-normal, 1.5);
     color: var(--k-text-muted);
     text-align: center;
+
+    &:empty {
+      display: none;
+    }
   }
 
-  &__footer {
+  &__footer,
+  .k-modal__footer {
     display: flex;
+    flex: 0 0 auto;
+    box-sizing: border-box;
     align-items: center;
-    justify-content: space-between;
+    justify-content: stretch;
     gap: var(--k-spacing-3);
     padding: var(--k-spacing-4) var(--k-spacing-6) var(--k-spacing-6);
+    border-top: 0;
+    border-bottom: 0;
+
+    > .k-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      width: 100%;
+    }
   }
 
   &--warning &__icon {

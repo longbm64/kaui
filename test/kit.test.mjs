@@ -14,6 +14,7 @@ import { describe, it, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { execSync } from 'node:child_process';
 
 const DIST_CSS = path.resolve('dist/kaui.css');
@@ -1579,4 +1580,398 @@ describe('Tier 4: Real-World Application Scenarios & Demo Audit', () => {
       'Dark theme must redefine --k-color-border');
   });
 
+});
+
+// ============================================================================
+// TIER 5: MODAL & CONFIRM CONTRACTS (CSS, JS Runtime & Demo HTML)
+// ============================================================================
+
+describe('Tier 5: Modal & Confirm Contracts', () => {
+  before(() => {
+    refreshArtifacts();
+  });
+
+  function createMockDom() {
+    class MockClassList {
+      constructor(el) {
+        this.el = el;
+        this.set = new Set();
+      }
+      _sync(str) {
+        this.set = new Set(String(str || '').split(/\s+/).filter(Boolean));
+      }
+      add(...tokens) {
+        tokens.forEach((t) => t && this.set.add(t));
+        this.el._attrs.set('class', Array.from(this.set).join(' '));
+      }
+      remove(...tokens) {
+        tokens.forEach((t) => this.set.delete(t));
+        this.el._attrs.set('class', Array.from(this.set).join(' '));
+      }
+      toggle(token, force) {
+        const has = this.set.has(token);
+        const next = force === undefined ? !has : Boolean(force);
+        if (next) this.set.add(token);
+        else this.set.delete(token);
+        this.el._attrs.set('class', Array.from(this.set).join(' '));
+        return next;
+      }
+      contains(token) {
+        return this.set.has(token);
+      }
+    }
+
+    function matchesSimple(el, selector) {
+      return selector.split(',').map((s) => s.trim()).filter(Boolean).some((sel) => {
+        if (sel.startsWith('#')) return el.id === sel.slice(1);
+        const tagMatch = sel.match(/^[a-zA-Z0-9_-]+/);
+        if (tagMatch && el.tagName !== tagMatch[0].toUpperCase()) return false;
+        const classMatches = sel.match(/\.[a-zA-Z0-9_-]+/g) || [];
+        for (const cm of classMatches) {
+          if (!el.classList.contains(cm.slice(1))) return false;
+        }
+        const attrMatches = sel.match(/\[[^\]]+\]/g) || [];
+        for (const am of attrMatches) {
+          const inner = am.slice(1, -1);
+          const eqIdx = inner.indexOf('=');
+          if (eqIdx === -1) {
+            if (!el.hasAttribute(inner)) return false;
+          } else {
+            const k = inner.slice(0, eqIdx).trim();
+            const v = inner.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+            if (el.getAttribute(k) !== v) return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    class MockElement {
+      constructor(tagName, attrs = {}) {
+        this.tagName = String(tagName || 'DIV').toUpperCase();
+        this.children = [];
+        this.parentElement = null;
+        this._attrs = new Map();
+        this._listeners = new Map();
+        this._textContent = '';
+        this.disabled = false;
+        this.isContentEditable = false;
+        this.style = {};
+        this.classList = new MockClassList(this);
+        for (const [k, v] of Object.entries(attrs)) {
+          this.setAttribute(k, v);
+        }
+      }
+      get id() { return this.getAttribute('id') || ''; }
+      set id(val) { this.setAttribute('id', val); }
+      get textContent() { return this._textContent; }
+      set textContent(val) { this._textContent = String(val); }
+      setAttribute(name, value) {
+        const str = String(value);
+        this._attrs.set(name, str);
+        if (name === 'class') this.classList._sync(str);
+        if (name === 'disabled') this.disabled = true;
+      }
+      getAttribute(name) {
+        return this._attrs.has(name) ? this._attrs.get(name) : null;
+      }
+      hasAttribute(name) {
+        return this._attrs.has(name);
+      }
+      removeAttribute(name) {
+        this._attrs.delete(name);
+        if (name === 'disabled') this.disabled = false;
+        if (name === 'class') this.classList._sync('');
+      }
+      appendChild(child) {
+        child.parentElement = this;
+        this.children.push(child);
+        return child;
+      }
+      matches(selector) {
+        return matchesSimple(this, selector);
+      }
+      closest(selector) {
+        let cur = this;
+        while (cur) {
+          if (typeof cur.matches === 'function' && cur.matches(selector)) return cur;
+          cur = cur.parentElement;
+        }
+        return null;
+      }
+      contains(node) {
+        let cur = node;
+        while (cur) {
+          if (cur === this) return true;
+          cur = cur.parentElement;
+        }
+        return false;
+      }
+      querySelectorAll(selector) {
+        const results = [];
+        const walk = (node) => {
+          for (const child of node.children) {
+            if (child.matches(selector)) results.push(child);
+            walk(child);
+          }
+        };
+        walk(this);
+        return results;
+      }
+      querySelector(selector) {
+        return this.querySelectorAll(selector)[0] || null;
+      }
+      addEventListener(type, fn) {
+        if (!this._listeners.has(type)) this._listeners.set(type, []);
+        this._listeners.get(type).push(fn);
+      }
+      removeEventListener(type, fn) {
+        const list = this._listeners.get(type);
+        if (!list) return;
+        this._listeners.set(type, list.filter((f) => f !== fn));
+      }
+      dispatchEvent(event) {
+        if (!event.target) event.target = this;
+        let cur = this;
+        while (cur) {
+          const list = cur._listeners.get(event.type) || [];
+          for (const fn of list) fn.call(cur, event);
+          if (!event.bubbles) break;
+          cur = cur.parentElement;
+        }
+        return !event.defaultPrevented;
+      }
+      click() {
+        this.dispatchEvent({
+          type: 'click',
+          target: this,
+          bubbles: true,
+          defaultPrevented: false,
+          preventDefault() { this.defaultPrevented = true; }
+        });
+      }
+      blur() {
+        if (doc.activeElement === this) doc.activeElement = doc.body;
+      }
+      focus() {
+        doc.activeElement = this;
+      }
+    }
+
+    const docListeners = new Map();
+    const root = new MockElement('HTML');
+    const body = new MockElement('BODY');
+    root.appendChild(body);
+
+    const doc = {
+      readyState: 'complete',
+      documentElement: root,
+      body,
+      activeElement: body,
+      createElement(tag) { return new MockElement(tag); },
+      querySelector(sel) { return root.querySelector(sel); },
+      querySelectorAll(sel) { return root.querySelectorAll(sel); },
+      addEventListener(type, fn) {
+        if (!docListeners.has(type)) docListeners.set(type, []);
+        docListeners.get(type).push(fn);
+      },
+      dispatchEvent(event) {
+        const list = docListeners.get(event.type) || [];
+        for (const fn of list) fn.call(doc, event);
+      }
+    };
+    root.parentElement = {
+      _listeners: docListeners,
+      parentElement: null
+    };
+
+    class MockCustomEvent {
+      constructor(type, init = {}) {
+        this.type = type;
+        this.bubbles = Boolean(init.bubbles);
+        this.detail = init.detail;
+        this.defaultPrevented = false;
+      }
+      preventDefault() { this.defaultPrevented = true; }
+    }
+
+    const sandbox = {
+      document: doc,
+      window: null,
+      CustomEvent: MockCustomEvent,
+      localStorage: { getItem: () => null, setItem: () => {} },
+      matchMedia: () => ({ matches: false, addEventListener: () => {} }),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      requestAnimationFrame: (cb) => setTimeout(cb, 0),
+      setTimeout,
+      clearTimeout
+    };
+    sandbox.window = sandbox;
+    const scriptCode = fs.readFileSync(path.resolve('dist/kaui.js'), 'utf8');
+    vm.runInNewContext(scriptCode, sandbox);
+
+    return { doc, MockElement, Kaui: sandbox.Kaui };
+  }
+
+  it('5.1 CSS: modal & confirm share medium dialog size (32rem), confirm hides header, stretches 2 footer buttons, hides empty message', (t) => {
+    if (!checkBuildReady(t)) return;
+    assert.match(
+      cssContent,
+      /\.k-modal__dialog,\s*\.k-confirm__dialog\s*\{[^}]*width:\s*min\(100%,\s*32rem\)/,
+      'Modal and Confirm must share default 32rem medium dialog width'
+    );
+    assert.match(
+      cssContent,
+      /\.k-confirm__header,\s*\.k-confirm\s+\.k-modal__header\s*\{[^}]*display:\s*none/,
+      'Confirm must hide header'
+    );
+    assert.match(
+      cssContent,
+      /\.k-confirm__footer\s*>\s*\.k-btn,\s*\.k-confirm\s+\.k-modal__footer\s*>\s*\.k-btn\s*\{[^}]*flex:\s*1\s+1\s+0[^}]*width:\s*100%/,
+      'Confirm footer buttons must stretch equally on both sides'
+    );
+    assert.match(
+      cssContent,
+      /\.k-confirm__message:empty\s*\{[^}]*display:\s*none/,
+      'Empty confirm message must be hidden'
+    );
+  });
+
+  it('5.2 JS Runtime: modal defaults (static backdrop, Escape closes, Enter confirms) & opt-in backdrop=true', (t) => {
+    if (!checkBuildReady(t)) return;
+    const { doc, MockElement } = createMockDom();
+
+    const openBtn = new MockElement('button', { 'data-k-modal-target': '#m1' });
+    const modal = new MockElement('div', { id: 'm1', class: 'k-modal' });
+    const backdrop = new MockElement('div', { class: 'k-modal-backdrop' });
+    const dialog = new MockElement('div', { class: 'k-modal__dialog' });
+    const header = new MockElement('div', { class: 'k-modal__header' });
+    const closeBtn = new MockElement('button', { class: 'k-modal__close', 'data-k-modal-dismiss': '' });
+    const footer = new MockElement('div', { class: 'k-modal__footer' });
+    const confirmBtn = new MockElement('button', { class: 'k-btn k-btn--primary', 'data-k-modal-confirm': '' });
+    const textarea = new MockElement('textarea');
+
+    header.appendChild(closeBtn);
+    footer.appendChild(confirmBtn);
+    dialog.appendChild(header);
+    dialog.appendChild(textarea);
+    dialog.appendChild(footer);
+    modal.appendChild(backdrop);
+    modal.appendChild(dialog);
+    doc.body.appendChild(openBtn);
+    doc.body.appendChild(modal);
+
+    let confirmClicks = 0;
+    confirmBtn.addEventListener('click', () => { confirmClicks += 1; });
+
+    // Open via trigger
+    openBtn.click();
+    assert.equal(modal.classList.contains('is-open'), true, 'Modal opens via data-k-modal-target');
+
+    // Click backdrop when static (no attribute): must stay open
+    backdrop.click();
+    assert.equal(modal.classList.contains('is-open'), true, 'Modal must stay open on backdrop click by default');
+
+    // Press Enter while focused in TEXTAREA: must NOT trigger confirm
+    textarea.focus();
+    doc.dispatchEvent({ type: 'keydown', key: 'Enter', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } });
+    assert.equal(confirmClicks, 0, 'Enter inside textarea must not click confirm');
+
+    // Press Enter normally: must trigger confirm
+    doc.body.focus();
+    const enterEvent = { type: 'keydown', key: 'Enter', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    doc.dispatchEvent(enterEvent);
+    assert.equal(confirmClicks, 1, 'Enter must trigger confirm button by default');
+    assert.equal(enterEvent.defaultPrevented, true);
+
+    // Press Escape: must close modal
+    const escEvent = { type: 'keydown', key: 'Escape', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    doc.dispatchEvent(escEvent);
+    assert.equal(modal.classList.contains('is-open'), false, 'Escape must close modal');
+
+    // Opt-in data-k-backdrop="true" allows outside click close
+    modal.setAttribute('data-k-backdrop', 'true');
+    openBtn.click();
+    assert.equal(modal.classList.contains('is-open'), true);
+    backdrop.click();
+    assert.equal(modal.classList.contains('is-open'), false, 'Backdrop click closes when data-k-backdrop="true"');
+
+    // Header close button dismisses
+    openBtn.click();
+    closeBtn.click();
+    assert.equal(modal.classList.contains('is-open'), false, 'Header close button closes modal');
+  });
+
+  it('5.3 JS Runtime: confirm inherits modal behavior, Enter accepts, Esc cancels, whitespace-only message is emptied', (t) => {
+    if (!checkBuildReady(t)) return;
+    const { doc, MockElement } = createMockDom();
+
+    const openBtn = new MockElement('button', { 'data-k-confirm-target': '#c1' });
+    const confirm = new MockElement('div', { id: 'c1', class: 'k-confirm' });
+    const backdrop = new MockElement('div', { class: 'k-confirm__backdrop' });
+    const dialog = new MockElement('div', { class: 'k-confirm__dialog' });
+    const bodyEl = new MockElement('div', { class: 'k-confirm__body' });
+    const msgEl = new MockElement('p', { class: 'k-confirm__message' });
+    msgEl.textContent = '   \n  ';
+    const footer = new MockElement('div', { class: 'k-confirm__footer' });
+    const cancelBtn = new MockElement('button', { class: 'k-btn k-btn--outline', 'data-k-confirm-dismiss': '' });
+    const acceptBtn = new MockElement('button', { class: 'k-btn k-btn--primary', 'data-k-confirm-accept': '' });
+
+    bodyEl.appendChild(msgEl);
+    footer.appendChild(cancelBtn);
+    footer.appendChild(acceptBtn);
+    dialog.appendChild(bodyEl);
+    dialog.appendChild(footer);
+    confirm.appendChild(backdrop);
+    confirm.appendChild(dialog);
+    doc.body.appendChild(openBtn);
+    doc.body.appendChild(confirm);
+
+    let accepted = 0;
+    let closeReason = null;
+    acceptBtn.addEventListener('click', () => { accepted += 1; });
+    confirm.addEventListener('k:modal:close', (e) => { closeReason = e.detail.reason; });
+
+    openBtn.click();
+    assert.equal(confirm.classList.contains('is-open'), true);
+    assert.equal(msgEl.textContent, '', 'Whitespace-only confirm message must be normalized to empty for :empty CSS rule');
+
+    // Backdrop click does NOT close by default
+    backdrop.click();
+    assert.equal(confirm.classList.contains('is-open'), true);
+
+    // Enter triggers accept button
+    doc.dispatchEvent({ type: 'keydown', key: 'Enter', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } });
+    assert.equal(accepted, 1, 'Enter must trigger confirm accept button');
+
+    // Escape closes and emits k:modal:close with escape reason
+    doc.dispatchEvent({ type: 'keydown', key: 'Escape', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } });
+    assert.equal(confirm.classList.contains('is-open'), false);
+    assert.equal(closeReason, 'escape');
+
+    // Cancel button closes and emits dismiss
+    openBtn.click();
+    cancelBtn.click();
+    assert.equal(confirm.classList.contains('is-open'), false);
+    assert.equal(closeReason, 'dismiss');
+  });
+
+  it('5.4 Demo HTML: modal.html & confirm.html match structural contracts', () => {
+    const modalHtml = fs.readFileSync(path.resolve('demo/modal.html'), 'utf8');
+    const confirmHtml = fs.readFileSync(path.resolve('demo/confirm.html'), 'utf8');
+
+    // Modal footer must not contain Cancel/Close buttons (use header .k-modal__close)
+    const modalFooters = modalHtml.match(/<div class="k-modal__footer">[\s\S]*?<\/div>/g) || [];
+    assert.ok(modalFooters.length >= 2, 'demo/modal.html must have modal footers');
+    for (const footer of modalFooters) {
+      assert.doesNotMatch(footer, />\s*(?:Cancel|Close)\s*</i, 'Modal footer must not contain Cancel/Close button');
+    }
+    assert.match(modalHtml, /class="k-modal__close"[^>]*data-k-modal-dismiss/, 'Modal header must have close button with data-k-modal-dismiss');
+
+    // Confirm must have no header, 3-line body (icon, title, message), and Cancel (outline) before Confirm
+    assert.doesNotMatch(confirmHtml, /k-confirm__header|k-modal__header/, 'demo/confirm.html must not render modal header');
+    assert.match(confirmHtml, /class="k-confirm__icon"[\s\S]*class="k-confirm__title"[\s\S]*class="k-confirm__message"/);
+    assert.match(confirmHtml, /class="k-confirm__footer"[\s\S]*?k-btn--outline[\s\S]*?k-btn--(?:primary|warning|danger)/);
+  });
 });
