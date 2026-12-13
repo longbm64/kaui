@@ -1,3 +1,10 @@
+## 1.1.26
+
+- Synchronized with KAUI CSS Kit v1.1.26.
+- Compacted component heights across buttons, form controls, cards, modals, tables, navbar, sidebar, tabs, accordions, pagination, alerts, and code areas to harmonize with 14px base typography.
+- Increased form label-to-input spacing (`margin-bottom: var(--k-spacing-2)`) and floating label top padding for clearer visual separation.
+- Fixed `[data-k-dropdown-select]` interaction by consolidating single-select, multi-select, diacritic-insensitive search, keyboard navigation, and idempotent initialization in `kaui.js` and removing duplicate demo handlers.
+
 ## 1.1.25
 
 - Synchronized with KAUI CSS Kit v1.1.25.
