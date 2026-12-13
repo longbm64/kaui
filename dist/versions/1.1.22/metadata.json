@@ -1,30 +1,30 @@
 {
   "version": "1.1.22",
-  "builtAt": "2026-12-06T03:57:03.123Z",
+  "builtAt": "2026-12-13T04:06:45.857Z",
   "files": {
     "kaui.css": {
-      "bytes": 109772,
-      "sha256": "542a2c8697bb55faf0e8b956122b180185bc0b86ba5639b14e647f3a0c06b481"
+      "bytes": 109068,
+      "sha256": "abd980852b69e938dff1657de6b81e7611bb938e816a66c8888813ec37dbd2a6"
     },
     "kaui.css.map": {
-      "bytes": 21022,
-      "sha256": "2f51c3455d42d6ec72534ffd43f5a07cdb7b62eada8f16cc8338457323815ca5"
+      "bytes": 20892,
+      "sha256": "8a45f68e195e86ee6d56b7357c152c00585e8daa6c62e12acad00ba0856b107a"
     },
     "kaui.min.css": {
-      "bytes": 93900,
-      "sha256": "0b27a8ba6c6fc74bff93b0660321c0385f8214fa3fb6bbd98dfd0938dfb9883e"
+      "bytes": 93339,
+      "sha256": "b61e787a7a699cb6ad317c445f94b37be9ef5b9ef02844a57a4aea14c17ed9b3"
     },
     "kaui.min.css.map": {
-      "bytes": 16744,
-      "sha256": "6e0f66b31b55ee6801bd73e97d6e5ef50545ee4dcd2ae73490a31a7b1b633be2"
+      "bytes": 16509,
+      "sha256": "f614f5fc6203216d34303f7845ce857f667876fa91eb6f72aee6807c38ab6de6"
     },
     "kaui.js": {
-      "bytes": 60797,
-      "sha256": "c9aa5a50181a083d27e8a107bf113a67f3b1bca8c87c096d0078577c207e97ae"
+      "bytes": 64436,
+      "sha256": "cbb5de4677f56ade1ed03942556c9f19576af1696f01099897eab218229f1992"
     },
     "kaui.min.js": {
-      "bytes": 60690,
-      "sha256": "ae77d0c452e375ee2c7051f7e6659eec4a1506ca2def06f5d6ffd8a1831734ec"
+      "bytes": 64329,
+      "sha256": "41f3f789d6cbf1e32c11f70109f7b23bf8bc79aedce2f248d5c583f4dce82007"
     },
     "kaui-chart.css": {
       "bytes": 4771,
@@ -43,12 +43,12 @@
       "sha256": "84a99400a9a0cf66931bdec5e930ede86d7d6a9ce846c6fedffabb5e5361bca6"
     },
     "kaui-agent-manifest.json": {
-      "bytes": 12084,
-      "sha256": "1fc3622911e49e5b6179e78665c99e0111fbeea23c189a7546e0b6e37f7c6071"
+      "bytes": 12907,
+      "sha256": "93743701e0ef7e0fd95e5f5f34c0d6fe08068b2c02dd722129738216708dc650"
     },
     "tokens/kaui.tokens.json": {
       "bytes": 4616,
-      "sha256": "821bd4a87795de6ba711e4116e6af6d4b9ee1046ec8403203a9fd58e4a5b688c"
+      "sha256": "a07edbfd37e89f62e269f5c099cd6eee4223ae7081c49724d5697c3725b60b2f"
     },
     "tokens/kaui.tokens.css": {
       "bytes": 3074,

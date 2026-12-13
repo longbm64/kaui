@@ -175,10 +175,9 @@ function main() {
           `## ${nextVersion}`,
           '',
           `- Synchronized with KAUI CSS Kit v${nextVersion}.`,
-          '- Typography & contrast optimization for high-clarity legibility.',
-          '- Isolated scroll containment across interactive regions (overscroll-behavior).',
-          '- Enhanced Dark mode active navigation item contrast and visibility.',
-          '- Refined footer branding, license attribution, and direct version linking.',
+          '- Unified Modal (.k-modal) & Confirm (.k-confirm) runtime defaults: static backdrop, Escape dismiss, Enter confirm.',
+          '- Modal footer uses header close button instead of footer Cancel; Confirm uses single medium size (32rem) with no header.',
+          '- Confirm body enforces 3-line structure (icon, title, optional description auto-hidden when empty) and equal-width footer buttons.',
           ''
         ].join('\n');
         pubChangelog = `${changelogNotes}\n` + pubChangelog;
@@ -230,6 +229,30 @@ function main() {
   const baseManifest = fs.existsSync(manifestSourcePath)
     ? JSON.parse(fs.readFileSync(manifestSourcePath, 'utf8'))
     : {};
+  const extendedComponents = Object.assign({}, baseManifest.components && baseManifest.components.extended ? baseManifest.components.extended : {}, {
+    modal: [
+      '.k-modal',
+      '.k-modal-backdrop',
+      '.k-modal__dialog',
+      '.k-modal__header',
+      '.k-modal__close',
+      '.k-modal__body',
+      '.k-modal__footer'
+    ],
+    confirm: [
+      '.k-confirm',
+      '.k-confirm__backdrop',
+      '.k-confirm__dialog',
+      '.k-confirm__body',
+      '.k-confirm__icon',
+      '.k-confirm__title',
+      '.k-confirm__message',
+      '.k-confirm__footer'
+    ],
+    modalSnippet: '<div class="k-modal is-open" role="dialog" aria-modal="true" data-k-backdrop="static">\n  <div class="k-modal-backdrop"></div>\n  <div class="k-modal__dialog">\n    <div class="k-modal__header">\n      <h3 class="k-modal__title">Modal Title</h3>\n      <button type="button" class="k-modal__close" data-k-modal-dismiss aria-label="Close"><i data-kaui-icon="x"></i></button>\n    </div>\n    <div class="k-modal__body">\n      <p>Modal body content scrolls independently.</p>\n    </div>\n    <div class="k-modal__footer">\n      <button type="button" class="k-btn k-btn--primary" data-k-modal-confirm>Confirm</button>\n    </div>\n  </div>\n</div>',
+    confirmSnippet: '<div class="k-confirm is-open" role="dialog" aria-modal="true" data-k-backdrop="static">\n  <div class="k-confirm__backdrop"></div>\n  <div class="k-confirm__dialog">\n    <div class="k-confirm__body">\n      <div class="k-confirm__icon"><i data-kaui-icon="help"></i></div>\n      <h3 class="k-confirm__title">Save changes?</h3>\n      <p class="k-confirm__message">Your changes will be saved to this record.</p>\n    </div>\n    <div class="k-confirm__footer">\n      <button type="button" class="k-btn k-btn--outline" data-k-confirm-dismiss>Cancel</button>\n      <button type="button" class="k-btn k-btn--primary" data-k-confirm-accept>Confirm</button>\n    </div>\n  </div>\n</div>'
+  });
+
   const manifest = Object.assign({}, baseManifest, {
     name: 'KAUI CSS Kit Agent Manifest',
     version: nextVersion,
@@ -244,6 +267,9 @@ function main() {
       transition: 'KAUI 1.0.x remains MIT; KAUI 1.1.0+ requires permission for commercial use.'
     },
     strictRule: 'MANDATORY: Use ONLY KAUI CSS Kit. Do NOT invent, custom-write, or recreate CSS when matching KAUI classes, components, or tokens exist. Custom CSS is strictly forbidden unless explicitly documented as unsupported by this manifest.',
+    components: Object.assign({}, baseManifest.components || {}, {
+      extended: extendedComponents
+    }),
 
     tokenFiles: ["dist/tokens/kaui.tokens.json", "dist/tokens/kaui.tokens.css", "dist/tokens/kaui.tokens.dart", "dist/tokens/KauiTokens.kt", "dist/tokens/KauiTokens.swift"],
     iconFiles: ["dist/icons/sprite.svg", "dist/icons/sprite-ui.svg", "dist/icons/kaui-icons.css", "dist/icons/kaui-icons.json"],

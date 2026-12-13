@@ -320,59 +320,22 @@
     // -------------------------------------------------------------------------
     var modal = document.getElementById('demo-modal');
     var openModalBtn = document.getElementById('demo-open-modal');
-    var closeModalBtn = document.getElementById('demo-close-modal');
-    var cancelModalBtn = document.getElementById('demo-cancel-modal');
     var confirmModalBtn = document.getElementById('demo-confirm-modal');
-    var backdrop = document.getElementById('demo-modal-backdrop');
 
-    function blurTrigger(element) {
-      var target = element || (document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null);
-      if (target && typeof target.blur === 'function') target.blur();
+    if (openModalBtn) {
+      openModalBtn.addEventListener('click', function () {
+        renderKauiIcons();
+      });
     }
-
-    function openModal() {
-      blurTrigger(openModalBtn);
-      if (modal) modal.classList.add('is-open');
-      renderKauiIcons();
-    }
-    function isModalStatic() {
-      return !modal || modal.getAttribute('data-k-backdrop') !== 'true';
-    }
-    function closeModal() { if (modal) modal.classList.remove('is-open'); }
-
-    if (openModalBtn) openModalBtn.addEventListener('click', openModal);
-    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-    if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
-    if (confirmModalBtn) confirmModalBtn.addEventListener('click', closeModal);
-    if (backdrop) backdrop.addEventListener('click', function () {
-      if (!isModalStatic()) closeModal();
-    });
-
-    if (modal) {
-      modal.addEventListener('click', function(e) {
-        if (e.target === modal && !isModalStatic()) closeModal();
+    if (confirmModalBtn && modal) {
+      confirmModalBtn.addEventListener('click', function () {
+        if (window.Kaui && window.Kaui.Modal) window.Kaui.Modal.close(modal, 'confirm');
+        else modal.classList.remove('is-open');
       });
     }
 
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' && modal && modal.classList.contains('is-open')) {
-        e.preventDefault();
-        if (confirmModalBtn) confirmModalBtn.click();
-        return;
-      }
-      if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
-        e.preventDefault();
-        closeModal();
-      }
-    });
-
-
     // Long-content countries modal demo.
-    var countriesModal = document.getElementById('demo-countries-modal');
     var countriesOpenBtn = document.getElementById('demo-open-countries');
-    var countriesCloseBtn = document.getElementById('demo-close-countries');
-    var countriesCancelBtn = document.getElementById('demo-cancel-countries');
-    var countriesBackdrop = document.getElementById('demo-countries-backdrop');
     var countriesBody = document.getElementById('demo-countries-body');
     function toCountrySlug(name) {
       return name.toLowerCase()
@@ -397,86 +360,54 @@
       countryList.querySelectorAll('.demo-country-row:not(.demo-country-row--header)').forEach(function (row) { row.remove(); });
       countryList.insertAdjacentHTML('beforeend', rows);
     }
-    function openCountriesModal() {
-      blurTrigger(countriesOpenBtn);
-      if (countriesModal) countriesModal.classList.add('is-open');
-      renderKauiIcons();
+    if (countriesOpenBtn) {
+      countriesOpenBtn.addEventListener('click', function () {
+        renderKauiIcons();
+      });
     }
-    function closeCountriesModal() {
-      if (countriesModal) countriesModal.classList.remove('is-open');
-    }
-    if (countriesOpenBtn) countriesOpenBtn.addEventListener('click', openCountriesModal);
-    if (countriesCloseBtn) countriesCloseBtn.addEventListener('click', closeCountriesModal);
-    if (countriesCancelBtn) countriesCancelBtn.addEventListener('click', closeCountriesModal);
-    if (countriesBackdrop) countriesBackdrop.addEventListener('click', function () {
-      if (countriesModal && countriesModal.getAttribute('data-k-backdrop') === 'true') closeCountriesModal();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && countriesModal && countriesModal.classList.contains('is-open')) {
-        e.preventDefault();
-        closeCountriesModal();
-      }
-    });
 
     var confirmDialog = document.getElementById('demo-confirm');
     var confirmDanger = document.getElementById('demo-confirm-danger');
     var confirmWarning = document.getElementById('demo-confirm-warning');
+    var confirmMinimal = document.getElementById('demo-confirm-minimal');
     var confirmResult = document.getElementById('demo-confirm-result');
 
-    function bindConfirm(dialog, openId, cancelIds, acceptId, acceptedText) {
+    function bindConfirm(dialog, openId, acceptId, acceptedText) {
       if (!dialog) return;
       var openBtn = document.getElementById(openId);
       var acceptBtn = document.getElementById(acceptId);
-      function isStatic() {
-        return dialog.getAttribute('data-k-backdrop') !== 'true';
+      function close() {
+        if (window.Kaui && window.Kaui.Modal) window.Kaui.Modal.close(dialog, 'confirm');
+        else dialog.classList.remove('is-open');
       }
-      function open() {
-        blurTrigger(openBtn);
-        dialog.classList.add('is-open');
-        renderKauiIcons();
-      }
-      function close() { dialog.classList.remove('is-open'); }
       function showResult(text) {
         if (!confirmResult) return;
         confirmResult.hidden = false;
         confirmResult.textContent = text;
       }
-      if (openBtn) openBtn.addEventListener('click', open);
-      cancelIds.forEach(function(id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('click', function() {
-          if ((el.classList.contains('k-confirm__backdrop') || el.classList.contains('k-modal-backdrop')) && isStatic()) return;
-          close();
-          showResult('Confirmation cancelled.');
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          renderKauiIcons();
         });
-      });
-      dialog.addEventListener('click', function(e) {
-        if (e.target === dialog && !isStatic()) {
+      }
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', function () {
           close();
-          showResult('Confirmation cancelled.');
-        }
-      });
-      if (acceptBtn) acceptBtn.addEventListener('click', function() {
-        close();
-        showResult(acceptedText);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' && dialog.classList.contains('is-open')) {
-          e.preventDefault();
-          if (acceptBtn) acceptBtn.click();
-          return;
-        }
-        if (e.key === 'Escape' && dialog.classList.contains('is-open')) {
-          close();
+          showResult(acceptedText);
+        });
+      }
+      dialog.addEventListener('k:modal:close', function (e) {
+        var reason = e && e.detail ? e.detail.reason : 'dismiss';
+        if (reason !== 'confirm') {
           showResult('Confirmation cancelled.');
         }
       });
     }
 
-    bindConfirm(confirmDialog, 'demo-open-confirm', ['demo-confirm-cancel', 'demo-confirm-backdrop'], 'demo-confirm-accept', 'Changes saved.');
-    bindConfirm(confirmWarning, 'demo-open-confirm-warning', ['demo-confirm-warning-cancel', 'demo-confirm-warning-backdrop'], 'demo-confirm-warning-accept', 'Changes published.');
-    bindConfirm(confirmDanger, 'demo-open-confirm-danger', ['demo-confirm-danger-cancel', 'demo-confirm-danger-backdrop'], 'demo-confirm-danger-accept', 'Record deleted.');
+    bindConfirm(confirmDialog, 'demo-open-confirm', 'demo-confirm-accept', 'Changes saved.');
+    bindConfirm(confirmWarning, 'demo-open-confirm-warning', 'demo-confirm-warning-accept', 'Changes published.');
+    bindConfirm(confirmDanger, 'demo-open-confirm-danger', 'demo-confirm-danger-accept', 'Record deleted.');
+    bindConfirm(confirmMinimal, 'demo-open-confirm-minimal', 'demo-confirm-minimal-accept', 'Action confirmed.');
 
     // Toast trigger demo with position & auto-close control
     var toastTrigger = document.getElementById('demo-trigger-toast');
@@ -1535,8 +1466,8 @@
       'guide-icons': '<svg class="k-icon" aria-hidden="true"><use href="../dist/icons/sprite.svg#search" xlink:href="../dist/icons/sprite.svg#search"></use></svg>',
       'guide-indicators': '<span class="k-spinner" aria-label="Loading"></span><div class="k-progress"><div class="k-progress__bar" style="width: 45%;"></div></div>',
       'guide-layout': '<div class="k-grid k-gap-4"><div class="k-col-12 k-col-md-6">Left column</div><div class="k-col-12 k-col-md-6">Right column</div></div>',
-      'guide-confirm': '<div class="k-confirm is-open" role="dialog" aria-modal="true" data-k-backdrop="static"><div class="k-confirm__backdrop"></div><div class="k-confirm__dialog"><div class="k-confirm__body"><div class="k-confirm__icon"><i data-kaui-icon="help"></i></div><h3 class="k-confirm__title">Save changes?</h3><p class="k-confirm__message">Your changes will be saved to this record.</p></div><div class="k-confirm__footer"><button type="button" class="k-btn k-btn--outline">Cancel</button><button type="button" class="k-btn k-btn--primary">Confirm</button></div></div></div>',
-      'guide-modal': '<div class="k-modal is-open" role="dialog" aria-modal="true" data-k-backdrop="static"><div class="k-modal-backdrop"></div><div class="k-modal__dialog"><div class="k-modal__header"><h3 class="k-modal__title">Title</h3></div><div class="k-modal__body">Dialog body text</div><div class="k-modal__footer"><button type="button" class="k-btn k-btn--primary">Confirm</button></div></div></div>',
+      'guide-confirm': '<div class="k-confirm is-open" role="dialog" aria-modal="true" data-k-backdrop="static"><div class="k-confirm__backdrop"></div><div class="k-confirm__dialog"><div class="k-confirm__body"><div class="k-confirm__icon"><i data-kaui-icon="help"></i></div><h3 class="k-confirm__title">Save changes?</h3><p class="k-confirm__message">Your changes will be saved to this record.</p></div><div class="k-confirm__footer"><button type="button" class="k-btn k-btn--outline" data-k-confirm-dismiss>Cancel</button><button type="button" class="k-btn k-btn--primary" data-k-confirm-accept>Confirm</button></div></div></div>',
+      'guide-modal': '<div class="k-modal is-open" role="dialog" aria-modal="true" data-k-backdrop="static"><div class="k-modal-backdrop"></div><div class="k-modal__dialog"><div class="k-modal__header"><h3 class="k-modal__title">Title</h3><button type="button" class="k-modal__close" data-k-modal-dismiss aria-label="Close modal"><i data-kaui-icon="x"></i></button></div><div class="k-modal__body">Dialog body text</div><div class="k-modal__footer"><button type="button" class="k-btn k-btn--primary" data-k-modal-confirm>Confirm</button></div></div></div>',
       'guide-navbar': '<header class="k-navbar k-navbar--expand-lg k-navbar--offcanvas"><div class="k-navbar__container"><a href="#" class="k-navbar__brand">Brand</a><button type="button" class="k-navbar__toggle" aria-controls="primary-menu" aria-expanded="false">Menu</button><nav class="k-navbar__menu" id="primary-menu"><ul class="k-navbar__nav"><li><a href="#" class="k-navbar__link is-active" aria-current="page">Home</a></li><li class="k-navbar__item--has-children"><button type="button" class="k-navbar__link" aria-haspopup="true" aria-expanded="false">Products</button><ul class="k-navbar__submenu"><li><a href="#" class="k-navbar__link">Overview</a></li><li class="k-navbar__item--has-children"><button type="button" class="k-navbar__link" aria-haspopup="true" aria-expanded="false">Advanced</button><ul class="k-navbar__submenu"><li><a href="#" class="k-navbar__link">Reports</a></li></ul></li></ul></li></ul><div class="k-navbar__actions"><button class="k-btn k-btn--primary"><span class="k-btn__text">Get started</span><span class="k-btn__icon"><i data-kaui-icon="arrow-right"></i></span></button></div></nav></div></header>',
       'guide-tabs': '<div class="k-tabs__list" role="tablist"><button class="k-tabs__tab is-active" data-tab-target="#profile" role="tab" aria-selected="true">Profile</button></div><div id="profile" class="k-tabs__panel is-active" role="tabpanel">Profile content</div>',
       'guide-toast': '<div class="k-toast-container k-toast-container--top-right" aria-live="polite"><div class="k-toast k-toast--success"><div class="k-toast__title">Saved</div><div class="k-toast__body">Preferences updated.</div></div></div>',

@@ -207,15 +207,19 @@
         ".k-modal-backdrop",
         ".k-modal__dialog",
         ".k-modal__header",
+        ".k-modal__close",
         ".k-modal__body",
         ".k-modal__footer"
       ],
       "confirm": [
         ".k-confirm",
-        ".k-confirm__content",
+        ".k-confirm__backdrop",
+        ".k-confirm__dialog",
+        ".k-confirm__body",
         ".k-confirm__icon",
         ".k-confirm__title",
-        ".k-confirm__message"
+        ".k-confirm__message",
+        ".k-confirm__footer"
       ],
       "toast": [
         ".k-toast-container",
@@ -236,10 +240,11 @@
         ".k-accordion__header",
         ".k-accordion__body"
       ],
-      "modalSnippet": "<div class=\"k-modal is-open\" role=\"dialog\" aria-modal=\"true\">\n  <div class=\"k-modal-backdrop\"></div>\n  <div class=\"k-modal__dialog\">\n    <div class=\"k-modal__header\">\n      <h3 class=\"k-modal__title\">Modal Title</h3>\n      <button type=\"button\" class=\"k-modal__close\" aria-label=\"Close\"><i data-kaui-icon=\"x\"></i></button>\n    </div>\n    <div class=\"k-modal__body\">\n      <p>Modal body content scrolls independently.</p>\n    </div>\n    <div class=\"k-modal__footer k-flex k-justify-end k-gap-2\">\n      <button type=\"button\" class=\"k-btn k-btn--outline\">Cancel</button>\n      <button type=\"button\" class=\"k-btn k-btn--primary\">Confirm</button>\n    </div>\n  </div>\n</div>",
+      "modalSnippet": "<div class=\"k-modal is-open\" role=\"dialog\" aria-modal=\"true\" data-k-backdrop=\"static\">\n  <div class=\"k-modal-backdrop\"></div>\n  <div class=\"k-modal__dialog\">\n    <div class=\"k-modal__header\">\n      <h3 class=\"k-modal__title\">Modal Title</h3>\n      <button type=\"button\" class=\"k-modal__close\" data-k-modal-dismiss aria-label=\"Close\"><i data-kaui-icon=\"x\"></i></button>\n    </div>\n    <div class=\"k-modal__body\">\n      <p>Modal body content scrolls independently.</p>\n    </div>\n    <div class=\"k-modal__footer\">\n      <button type=\"button\" class=\"k-btn k-btn--primary\" data-k-modal-confirm>Confirm</button>\n    </div>\n  </div>\n</div>",
       "toastSnippet": "<div class=\"k-toast-container k-toast-container--top-right\" aria-live=\"polite\">\n  <div class=\"k-toast k-toast--success\">\n    <div class=\"k-toast__content\">\n      <div class=\"k-toast__title\">Saved successfully</div>\n      <div class=\"k-toast__body\">Your changes are now live.</div>\n    </div>\n  </div>\n</div>",
       "tabsSnippet": "<div class=\"k-tabs\">\n  <div class=\"k-tabs__list\" role=\"tablist\">\n    <button type=\"button\" class=\"k-tabs__tab is-active\" role=\"tab\" aria-selected=\"true\">Tab 1</button>\n    <button type=\"button\" class=\"k-tabs__tab\" role=\"tab\" aria-selected=\"false\">Tab 2</button>\n  </div>\n  <div class=\"k-tabs__panel is-active\" role=\"tabpanel\">Panel 1 content</div>\n  <div class=\"k-tabs__panel\" role=\"tabpanel\">Panel 2 content</div>\n</div>",
-      "accordionSnippet": "<div class=\"k-accordion\">\n  <div class=\"k-accordion__item is-open\">\n    <button type=\"button\" class=\"k-accordion__trigger\" aria-expanded=\"true\">\n      <span>Item Title</span>\n    </button>\n    <div class=\"k-accordion__body\">\n      <p>Collapsible item body content.</p>\n    </div>\n  </div>\n</div>"
+      "accordionSnippet": "<div class=\"k-accordion\">\n  <div class=\"k-accordion__item is-open\">\n    <button type=\"button\" class=\"k-accordion__trigger\" aria-expanded=\"true\">\n      <span>Item Title</span>\n    </button>\n    <div class=\"k-accordion__body\">\n      <p>Collapsible item body content.</p>\n    </div>\n  </div>\n</div>",
+      "confirmSnippet": "<div class=\"k-confirm is-open\" role=\"dialog\" aria-modal=\"true\" data-k-backdrop=\"static\">\n  <div class=\"k-confirm__backdrop\"></div>\n  <div class=\"k-confirm__dialog\">\n    <div class=\"k-confirm__body\">\n      <div class=\"k-confirm__icon\"><i data-kaui-icon=\"help\"></i></div>\n      <h3 class=\"k-confirm__title\">Save changes?</h3>\n      <p class=\"k-confirm__message\">Your changes will be saved to this record.</p>\n    </div>\n    <div class=\"k-confirm__footer\">\n      <button type=\"button\" class=\"k-btn k-btn--outline\" data-k-confirm-dismiss>Cancel</button>\n      <button type=\"button\" class=\"k-btn k-btn--primary\" data-k-confirm-accept>Confirm</button>\n    </div>\n  </div>\n</div>"
     },
     "navbar": {
       "description": "Responsive top navigation bar with brand, links, action buttons, mobile offcanvas drawer, and viewport-aware multi-level submenus.",
@@ -273,7 +278,7 @@
       "htmlSnippet": "<header class=\"k-navbar k-navbar--expand-lg k-navbar--sticky k-navbar--shadow\">\n  <div class=\"k-navbar__container\">\n    <a class=\"k-navbar__brand\" href=\"#\"><i data-kaui-icon=\"compass\"></i> Brand</a>\n    <button type=\"button\" class=\"k-navbar__toggle\" aria-label=\"Toggle menu\" aria-expanded=\"false\"><i data-kaui-icon=\"menu\"></i></button>\n    <div class=\"k-navbar__menu\">\n      <ul class=\"k-navbar__nav\">\n        <li><a class=\"k-navbar__link is-active\" href=\"#\">Home</a></li>\n        <li class=\"k-navbar__item--has-children\">\n          <button type=\"button\" class=\"k-navbar__link\" aria-haspopup=\"true\" aria-expanded=\"false\">Products <i data-kaui-icon=\"chevron-down\"></i></button>\n          <ul class=\"k-navbar__submenu\">\n            <li><a class=\"k-navbar__link\" href=\"#\">Analytics</a></li>\n            <li><a class=\"k-navbar__link\" href=\"#\">Security</a></li>\n          </ul>\n        </li>\n      </ul>\n    </div>\n  </div>\n</header>"
     }
   },
-  "builtAt": "2026-12-06T03:57:03.122Z",
+  "builtAt": "2026-12-13T04:06:45.856Z",
   "build": {
     "version": "1.1.22",
     "mainCss": "dist/kaui.min.css",
