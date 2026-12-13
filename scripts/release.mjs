@@ -175,9 +175,7 @@ function main() {
           `## ${nextVersion}`,
           '',
           `- Synchronized with KAUI CSS Kit v${nextVersion}.`,
-          '- Compacted component heights across buttons, form controls, cards, modals, tables, navbar, sidebar, tabs, accordions, pagination, alerts, and code areas to harmonize with 14px base typography.',
-          '- Increased form label-to-input spacing (`margin-bottom: var(--k-spacing-2)`) and floating label top padding for clearer visual separation.',
-          '- Fixed `[data-k-dropdown-select]` interaction by consolidating single-select, multi-select, diacritic-insensitive search, keyboard navigation, and idempotent initialization in `kaui.js` and removing duplicate demo handlers.',
+          '- Removed bold/semibold font-weight on active sidebar items (`.k-sidebar__link.is-active` and demo `.demo-sidebar__link.is-active`) and pinned regular weight (`var(--k-weight-normal, 400)`) on `.k-sidebar__link` and `.k-tabs__tab`.',
           ''
         ].join('\n');
         pubChangelog = `${changelogNotes}\n` + pubChangelog;

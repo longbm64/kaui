@@ -268,6 +268,16 @@ describe('Tier 1: Feature Coverage (Isolated Happy Path)', () => {
       assert.match(cssContent, /\.k-form-hint\s*\{[^}]*font-size:\s*var\(--k-size-sm\)/, '.k-form-hint must use var(--k-size-sm)');
       assert.match(cssContent, /\.k-form-feedback\s*\{[^}]*font-size:\s*var\(--k-size-sm\)/, '.k-form-feedback must use var(--k-size-sm)');
     });
+
+    it('2.10 Active sidebar link and active tab items keep regular font weight', (t) => {
+      if (!checkBuildReady(t)) return;
+      assert.match(cssContent, /\.k-sidebar__link\s*\{[^}]*font-weight:\s*var\(--k-weight-normal,\s*400\)/, '.k-sidebar__link must use normal font-weight');
+      assert.doesNotMatch(cssContent, /\.k-sidebar__link\.is-active\s*\{[^}]*font-weight:/, '.k-sidebar__link.is-active must not bold font-weight');
+      assert.match(cssContent, /\.k-tabs__tab\s*\{[^}]*font-weight:\s*var\(--k-weight-normal,\s*400\)/, '.k-tabs__tab must use normal font-weight');
+      assert.doesNotMatch(cssContent, /\.k-tabs__tab(?::hover,\s*\.k-tabs__tab)?\.is-active\s*\{[^}]*font-weight:/, '.k-tabs__tab.is-active must not bold font-weight');
+      const demoCss = fs.readFileSync(path.resolve('demo/demo.css'), 'utf8');
+      assert.doesNotMatch(demoCss, /\.demo-body\s+\.demo-sidebar__link\.is-active\s*\{[^}]*font-weight:/, 'demo/demo.css .demo-sidebar__link.is-active must not bold font-weight');
+    });
   });
 
   // Feature Area 3: Spacing Tokens (5 assertions)
