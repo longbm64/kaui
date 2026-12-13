@@ -1,5 +1,5 @@
 // ============================================================================
-// KAUI CSS Kit v1.1.24
+// KAUI CSS Kit v1.1.25
 // Copyright (c) 2026 KAUI Contributors | Personal / Non-Commercial License
 // Official Website: https://kaui.filekat.com
 // GitHub Project:  https://github.com/longbm64/kaui
@@ -101,8 +101,8 @@ public enum KauiRadius {
 }
 
 public enum KauiTypography {
-    public static let sXs: CGFloat = 11
-    public static let sSm: CGFloat = 12
+    public static let sXs: CGFloat = 12
+    public static let sSm: CGFloat = 13
     public static let sBase: CGFloat = 14
     public static let sLg: CGFloat = 16
     public static let sXl: CGFloat = 18
@@ -115,6 +115,6 @@ public enum KauiTypography {
     public static let title: CGFloat = 18
     public static let subtitle: CGFloat = 16
     public static let body: CGFloat = 14
-    public static let caption: CGFloat = 12
-    public static let overline: CGFloat = 11
+    public static let caption: CGFloat = 13
+    public static let overline: CGFloat = 12
 }

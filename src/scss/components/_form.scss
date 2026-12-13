@@ -19,7 +19,7 @@
 .k-form-label {
   display: inline-block;
   margin-bottom: var(--k-spacing-1);
-  font-size: var(--k-size-sm);
+  font-size: var(--k-size-base);
   font-weight: var(--k-weight-medium, 500);
   color: var(--k-color-text-main);
   line-height: var(--k-line-height-tight);
@@ -28,7 +28,7 @@
 .k-form-hint {
   display: block;
   margin-top: var(--k-spacing-1);
-  font-size: var(--k-size-xs);
+  font-size: var(--k-size-sm);
   color: var(--k-color-text-muted);
   line-height: var(--k-line-height-base);
 }
@@ -215,7 +215,7 @@
   border-radius: var(--k-radius-lg);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   font-family: inherit;
-  font-size: var(--k-size-sm);
+  font-size: var(--k-size-base);
   color: var(--k-color-text-main);
   user-select: none;
   box-sizing: border-box;
@@ -230,7 +230,7 @@
 
   &__title {
     font-weight: var(--k-weight-semibold, 600);
-    font-size: var(--k-size-sm);
+    font-size: var(--k-size-base);
     color: var(--k-color-text-main);
     text-align: center;
     flex: 1 1 auto;
@@ -294,7 +294,7 @@
     justify-content: center;
     height: 2.125rem;
     padding: 0;
-    font-size: var(--k-size-xs);
+    font-size: var(--k-size-sm);
     font-weight: var(--k-weight-normal, 400);
     color: var(--k-color-text-main);
     background: transparent;
@@ -347,7 +347,7 @@
     border-radius: var(--k-radius-md);
 
     &-label {
-      font-size: var(--k-size-xs);
+      font-size: var(--k-size-sm);
       font-weight: var(--k-weight-medium, 500);
       color: var(--k-color-text-muted);
     }
@@ -368,7 +368,7 @@
       height: 1.75rem;
       padding: 0;
       text-align: center;
-      font-size: var(--k-size-xs);
+      font-size: var(--k-size-sm);
       font-weight: var(--k-weight-semibold, 600);
       color: var(--k-color-text-main);
       background: var(--k-color-surface);
@@ -425,7 +425,7 @@
 
     .k-picker-quick-btn {
       padding: var(--k-spacing-1);
-      font-size: var(--k-size-xs);
+      font-size: var(--k-size-sm);
       font-weight: var(--k-weight-medium, 500);
       color: var(--k-color-text-main);
       background: var(--k-color-surface-subtle);
@@ -453,7 +453,7 @@
 
   &__btn {
     padding: var(--k-spacing-1) var(--k-spacing-2);
-    font-size: var(--k-size-xs);
+    font-size: var(--k-size-sm);
     font-weight: var(--k-weight-medium, 500);
     color: var(--k-primary);
     background: transparent;
@@ -596,7 +596,7 @@
 .k-form-feedback {
   display: block;
   margin-top: var(--k-spacing-1);
-  font-size: var(--k-size-xs);
+  font-size: var(--k-size-sm);
   line-height: var(--k-line-height-base);
   color: var(--k-color-text-muted);
 

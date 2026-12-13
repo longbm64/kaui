@@ -1,5 +1,5 @@
 // ============================================================================
-// KAUI CSS Kit v1.1.24
+// KAUI CSS Kit v1.1.25
 // Copyright (c) 2026 KAUI Contributors | Personal / Non-Commercial License
 // Official Website: https://kaui.filekat.com
 // GitHub Project:  https://github.com/longbm64/kaui
@@ -107,8 +107,8 @@ object KauiRadius {
 }
 
 object KauiTypography {
-    val sXs: TextUnit = 11.sp
-    val sSm: TextUnit = 12.sp
+    val sXs: TextUnit = 12.sp
+    val sSm: TextUnit = 13.sp
     val sBase: TextUnit = 14.sp
     val sLg: TextUnit = 16.sp
     val sXl: TextUnit = 18.sp
@@ -121,6 +121,6 @@ object KauiTypography {
     val title: TextUnit = 18.sp
     val subtitle: TextUnit = 16.sp
     val body: TextUnit = 14.sp
-    val caption: TextUnit = 12.sp
-    val overline: TextUnit = 11.sp
+    val caption: TextUnit = 13.sp
+    val overline: TextUnit = 12.sp
 }

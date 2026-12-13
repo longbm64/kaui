@@ -1,3 +1,10 @@
+## 1.1.25
+
+- Synchronized with KAUI CSS Kit v1.1.25.
+- Upgraded typography scale tokens `--k-size-xs` to 12px (0.75rem) and `--k-size-sm` to 13px (0.8125rem) for improved Vietnamese legibility (`caption` 13px, `overline` 12px).
+- Upgraded primary UI labels, tables, modals, cards, navbars, toasts, dropdowns, popovers, breadcrumbs, and pagination to 14px (`--k-size-base`), and form hints/feedback, picker controls, and chart labels to 12–13px.
+- Updated Flutter `KauiTypography` (`caption` 13.0, `overline` 12.0) and multi-platform token outputs.
+
 ## 1.1.24
 
 - Synchronized with KAUI CSS Kit v1.1.24.

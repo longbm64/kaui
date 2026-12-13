@@ -175,9 +175,9 @@ function main() {
           `## ${nextVersion}`,
           '',
           `- Synchronized with KAUI CSS Kit v${nextVersion}.`,
-          '- Standardized default font size at 14px (0.875rem) with stepped semantic typography hierarchy (display 30px, header 24px, heading 20px, title 18px, subtitle 16px, body 14px, caption 12px, overline 11px).',
-          '- Added semantic typography tokens (--k-size-display..overline), utility classes (.k-display..overline), and multi-platform KauiTypography outputs (CSS, Dart, Kotlin, Swift).',
-          '- Added KauiTypography and default 14px TextTheme bindings to KauiTheme.light() and KauiTheme.dark() in Flutter.',
+          '- Upgraded typography scale tokens `--k-size-xs` to 12px (0.75rem) and `--k-size-sm` to 13px (0.8125rem) for improved Vietnamese legibility (`caption` 13px, `overline` 12px).',
+          '- Upgraded primary UI labels, tables, modals, cards, navbars, toasts, dropdowns, popovers, breadcrumbs, and pagination to 14px (`--k-size-base`), and form hints/feedback, picker controls, and chart labels to 12–13px.',
+          '- Updated Flutter `KauiTypography` (`caption` 13.0, `overline` 12.0) and multi-platform token outputs.',
           ''
         ].join('\n');
         pubChangelog = `${changelogNotes}\n` + pubChangelog;
