@@ -1,4 +1,10 @@
-/* KAUI Chart v2: dependency-free Universal Multi-Layer Canvas 2D Engine. */
+/*!
+ * KAUI CSS Kit v1.1.28
+ * Copyright (c) 2026 KAUI Contributors
+ * License: KAUI Personal / Non-Commercial License (contact@filekat.com)
+ * Official Website: https://kaui.filekat.com
+ * GitHub Project:  https://github.com/longbm64/kaui
+ */
 (function (global) {
   'use strict';
   var K = {};

@@ -1,3 +1,8 @@
+## 1.1.28
+
+- Synchronized with KAUI CSS Kit v1.1.28.
+- Upgraded KAUI Chart to v2 Universal Multi-Layer Canvas 2D Engine (multi-pane, multi-axis, custom layers, interactive annotations, transforms, PNG export, and live theme sync).
+
 ## 1.1.27
 
 - Synchronized with KAUI CSS Kit v1.1.27.
