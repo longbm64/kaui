@@ -1,5 +1,5 @@
 /*!
- * KAUI CSS Kit v1.1.27
+ * KAUI CSS Kit v1.1.28
  * Copyright (c) 2026 KAUI Contributors
  * License: KAUI Personal / Non-Commercial License (contact@filekat.com)
  * Official Website: https://kaui.filekat.com
@@ -1251,8 +1251,14 @@ hr {
   color: var(--k-primary);
 }
 
-.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > .k-input {
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > .k-input,
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > input {
   padding-right: 2.75rem;
+}
+
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > input::-ms-reveal,
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > input::-ms-clear {
+  display: none;
 }
 
 .k-input__password-toggle,
@@ -1282,6 +1288,8 @@ hr {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .k-input__password-toggle:hover,
@@ -1297,6 +1305,13 @@ hr {
 [data-k-password-toggle]:focus-visible {
   outline: 2px solid var(--k-primary);
   outline-offset: 1px;
+}
+
+.k-input__password-toggle:disabled,
+[data-k-password-toggle]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .k-input-range {

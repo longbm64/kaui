@@ -2421,3 +2421,391 @@ describe('Tier 6: Dropdown-Select Runtime & Demo Contracts', () => {
     assert.doesNotMatch(demoJs, /function initDropdownSelects\b/, 'demo/demo.js must not duplicate initDropdownSelects');
   });
 });
+
+// ============================================================================
+// Tier 7: Password Input Default Eye Toggle Contracts
+// ============================================================================
+describe('Tier 7: Password Input Default Eye Toggle Contracts', () => {
+  function createPasswordRuntime() {
+    class MockClassList {
+      constructor(el) {
+        this._el = el;
+        this._set = new Set();
+      }
+      _sync(str) {
+        this._set = new Set(String(str || '').split(/\s+/).filter(Boolean));
+      }
+      add(...cls) { cls.forEach((c) => this._set.add(c)); }
+      remove(...cls) { cls.forEach((c) => this._set.delete(c)); }
+      toggle(c, force) {
+        if (force === true) { this._set.add(c); return true; }
+        if (force === false) { this._set.delete(c); return false; }
+        if (this._set.has(c)) { this._set.delete(c); return false; }
+        this._set.add(c); return true;
+      }
+      contains(c) { return this._set.has(c); }
+    }
+
+    function matchesSingleSelector(el, sel) {
+      sel = sel.trim();
+      if (!sel) return false;
+      const tagMatch = sel.match(/^[a-zA-Z0-9_-]+/);
+      if (tagMatch && el.tagName.toLowerCase() !== tagMatch[0].toLowerCase()) return false;
+      const classMatches = sel.match(/\.[a-zA-Z0-9_-]+/g) || [];
+      for (const cm of classMatches) {
+        if (!el.classList.contains(cm.slice(1))) return false;
+      }
+      const attrMatches = sel.match(/\[[^\]]+\]/g) || [];
+      for (const am of attrMatches) {
+        const inner = am.slice(1, -1);
+        const eqIdx = inner.indexOf('=');
+        if (eqIdx === -1) {
+          if (!el.hasAttribute(inner)) return false;
+        } else {
+          const k = inner.slice(0, eqIdx).trim();
+          const v = inner.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+          if (el.getAttribute(k) !== v) return false;
+        }
+      }
+      return true;
+    }
+
+    function matchesSimple(el, selector) {
+      return selector.split(',').some((part) => matchesSingleSelector(el, part));
+    }
+
+    class MockElement {
+      constructor(tagName, attrs = {}) {
+        this.tagName = String(tagName || 'DIV').toUpperCase();
+        this.nodeType = 1;
+        this.children = [];
+        this.parentElement = null;
+        this._attrs = new Map();
+        this._listeners = new Map();
+        this._textContent = '';
+        this._innerHTML = '';
+        this.value = '';
+        this.hidden = false;
+        this.disabled = false;
+        this.dataset = {};
+        this.style = {};
+        this.classList = new MockClassList(this);
+        for (const [k, v] of Object.entries(attrs)) {
+          this.setAttribute(k, v);
+        }
+      }
+      get parentNode() { return this.parentElement; }
+      get previousElementSibling() {
+        if (!this.parentElement) return null;
+        const idx = this.parentElement.children.indexOf(this);
+        return idx > 0 ? this.parentElement.children[idx - 1] : null;
+      }
+      get id() { return this.getAttribute('id') || ''; }
+      set id(val) { this.setAttribute('id', val); }
+      get className() { return Array.from(this.classList._set).join(' '); }
+      set className(val) { this.setAttribute('class', val); }
+      get type() { return this.getAttribute('type') || ''; }
+      set type(val) { this.setAttribute('type', val); }
+      get tabIndex() {
+        const raw = this.getAttribute('tabindex');
+        return raw === null ? 0 : Number(raw);
+      }
+      set tabIndex(val) { this.setAttribute('tabindex', String(val)); }
+      get textContent() { return this._textContent; }
+      set textContent(val) { this._textContent = String(val); }
+      get innerHTML() { return this._innerHTML; }
+      set innerHTML(val) { this._innerHTML = String(val); }
+      setAttribute(name, value) {
+        const str = String(value);
+        this._attrs.set(name, str);
+        if (name === 'class') this.classList._sync(str);
+        if (name === 'disabled') this.disabled = true;
+        if (name === 'value') this.value = str;
+      }
+      getAttribute(name) {
+        return this._attrs.has(name) ? this._attrs.get(name) : null;
+      }
+      hasAttribute(name) {
+        return this._attrs.has(name);
+      }
+      removeAttribute(name) {
+        this._attrs.delete(name);
+        if (name === 'disabled') this.disabled = false;
+        if (name === 'class') this.classList._sync('');
+      }
+      _detachFromParent(node) {
+        if (node.parentElement) {
+          const idx = node.parentElement.children.indexOf(node);
+          if (idx !== -1) node.parentElement.children.splice(idx, 1);
+        }
+      }
+      appendChild(child) {
+        this._detachFromParent(child);
+        child.parentElement = this;
+        this.children.push(child);
+        return child;
+      }
+      insertBefore(newNode, refNode) {
+        this._detachFromParent(newNode);
+        newNode.parentElement = this;
+        const idx = refNode ? this.children.indexOf(refNode) : -1;
+        if (idx === -1) this.children.push(newNode);
+        else this.children.splice(idx, 0, newNode);
+        return newNode;
+      }
+      matches(selector) {
+        return matchesSimple(this, selector);
+      }
+      closest(selector) {
+        let cur = this;
+        while (cur) {
+          if (typeof cur.matches === 'function' && cur.matches(selector)) return cur;
+          cur = cur.parentElement;
+        }
+        return null;
+      }
+      querySelectorAll(selector) {
+        const results = [];
+        const walk = (node) => {
+          for (const child of node.children) {
+            if (child.matches(selector)) results.push(child);
+            walk(child);
+          }
+        };
+        walk(this);
+        return results;
+      }
+      querySelector(selector) {
+        return this.querySelectorAll(selector)[0] || null;
+      }
+      addEventListener(type, fn) {
+        if (!this._listeners.has(type)) this._listeners.set(type, []);
+        this._listeners.get(type).push(fn);
+      }
+      dispatchEvent(event) {
+        if (!event.target) event.target = this;
+        let cur = this;
+        while (cur) {
+          const list = cur._listeners.get(event.type) || [];
+          for (const fn of list) fn.call(cur, event);
+          if (!event.bubbles || event._stopped) break;
+          cur = cur.parentElement;
+        }
+        return !event.defaultPrevented;
+      }
+      click() {
+        if (this.disabled) return;
+        this.dispatchEvent({
+          type: 'click',
+          target: this,
+          bubbles: true,
+          defaultPrevented: false,
+          _stopped: false,
+          preventDefault() { this.defaultPrevented = true; },
+          stopPropagation() { this._stopped = true; }
+        });
+      }
+    }
+
+    const docListeners = new Map();
+    const root = new MockElement('HTML');
+    const body = new MockElement('BODY');
+    root.appendChild(body);
+    const doc = {
+      readyState: 'complete',
+      documentElement: root,
+      body,
+      activeElement: body,
+      createElement(tag) { return new MockElement(tag); },
+      getElementById(id) {
+        return id ? root.querySelector(`[id="${id}"]`) : null;
+      },
+      querySelector(sel) { return root.querySelector(sel); },
+      querySelectorAll(sel) { return root.querySelectorAll(sel); },
+      addEventListener(type, fn) {
+        if (!docListeners.has(type)) docListeners.set(type, []);
+        docListeners.get(type).push(fn);
+      },
+      dispatchEvent(event) {
+        const list = docListeners.get(event.type) || [];
+        for (const fn of list) fn.call(doc, event);
+      }
+    };
+    root.parentElement = { _listeners: docListeners, parentElement: null };
+
+    const observers = [];
+    class MockMutationObserver {
+      constructor(cb) {
+        this._cb = cb;
+        this._observed = [];
+        observers.push(this);
+      }
+      observe(target, options) {
+        this._observed.push({ target, options });
+      }
+      disconnect() {}
+    }
+
+    const sandbox = {
+      document: doc,
+      window: null,
+      MutationObserver: MockMutationObserver,
+      Event: class {
+        constructor(type, init = {}) {
+          this.type = type;
+          this.bubbles = Boolean(init.bubbles);
+        }
+      },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      matchMedia: () => ({ matches: false, addEventListener: () => {} }),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      requestAnimationFrame: (cb) => setTimeout(cb, 0),
+      setTimeout,
+      clearTimeout
+    };
+    sandbox.window = sandbox;
+    const scriptCode = fs.readFileSync(path.resolve('dist/kaui.js'), 'utf8');
+    vm.runInNewContext(scriptCode, sandbox);
+
+    function triggerMutations(addedNodes) {
+      for (const obs of observers) {
+        obs._cb([{ type: 'childList', addedNodes }]);
+      }
+    }
+
+    return { doc, MockElement, Kaui: sandbox.Kaui, triggerMutations };
+  }
+
+  it('7.1 Bare and styled input[type="password"] automatically wrap, get non-tabbable eye toggle, and start masked', () => {
+    const { doc, MockElement, Kaui } = createPasswordRuntime();
+    const styledInput = new MockElement('input', { type: 'password', class: 'k-input', id: 'pwd-styled' });
+    const bareInput = new MockElement('input', { type: 'password' });
+    doc.body.appendChild(styledInput);
+    doc.body.appendChild(bareInput);
+
+    Kaui.init();
+
+    for (const input of [styledInput, bareInput]) {
+      assert.equal(input.type, 'password', 'Password input must default to type="password"');
+      const wrapper = input.parentElement;
+      assert.ok(wrapper && wrapper.classList.contains('k-input-wrapper'), 'Input must be wrapped in .k-input-wrapper');
+      const toggle = wrapper.querySelector('[data-k-password-toggle]');
+      assert.ok(toggle, 'Eye toggle button must be injected automatically');
+      assert.equal(toggle.classList.contains('k-input__password-toggle'), true);
+      assert.equal(toggle.getAttribute('type'), 'button');
+      assert.equal(toggle.getAttribute('tabindex'), '-1', 'Eye toggle must have tabindex="-1" to skip Tab order');
+      assert.equal(toggle.tabIndex, -1);
+      assert.equal(toggle.getAttribute('aria-label'), 'Show password');
+      assert.equal(toggle.getAttribute('aria-pressed'), 'false');
+      assert.match(toggle.innerHTML, /<svg[^>]*>/);
+      assert.doesNotMatch(toggle.innerHTML, /M2 2l20 20/, 'Initial icon must be open eye, not eye-off');
+    }
+  });
+
+  it('7.2 Clicking toggle switches type between password and text, swaps eye/eye-off icons, and prevents focus steal on mousedown', () => {
+    const { doc, MockElement, Kaui } = createPasswordRuntime();
+    const input = new MockElement('input', { type: 'password', class: 'k-input', id: 'pwd-toggle-test' });
+    doc.body.appendChild(input);
+
+    Kaui.init();
+    const toggle = input.parentElement.querySelector('[data-k-password-toggle]');
+
+    let prevented = false;
+    toggle.dispatchEvent({
+      type: 'mousedown',
+      target: toggle,
+      bubbles: true,
+      preventDefault() { prevented = true; }
+    });
+    assert.equal(prevented, true, 'mousedown on eye toggle should call preventDefault()');
+
+    toggle.click();
+    assert.equal(input.type, 'text');
+    assert.equal(toggle.getAttribute('aria-label'), 'Hide password');
+    assert.equal(toggle.getAttribute('aria-pressed'), 'true');
+    assert.equal(toggle.classList.contains('is-active'), true);
+    assert.match(toggle.innerHTML, /M2 2l20 20/, 'Revealed state should display eye-off icon');
+
+    toggle.click();
+    assert.equal(input.type, 'password');
+    assert.equal(toggle.getAttribute('aria-label'), 'Show password');
+    assert.equal(toggle.getAttribute('aria-pressed'), 'false');
+    assert.equal(toggle.classList.contains('is-active'), false);
+    assert.doesNotMatch(toggle.innerHTML, /M2 2l20 20/, 'Masked state should restore eye icon');
+  });
+
+  it('7.3 Manual [data-k-password-toggle] enforces tabindex="-1", injects eye SVG if empty, and enforces initial type="password"', () => {
+    const { doc, MockElement, Kaui } = createPasswordRuntime();
+    const wrapper = new MockElement('div', { class: 'k-input-wrapper' });
+    const input = new MockElement('input', { type: 'text', class: 'k-input', id: 'manual-pwd' });
+    const toggle = new MockElement('button', { type: 'button', class: 'k-input__password-toggle', 'data-k-password-toggle': 'manual-pwd' });
+    wrapper.appendChild(input);
+    wrapper.appendChild(toggle);
+    doc.body.appendChild(wrapper);
+
+    Kaui.init();
+
+    assert.equal(input.type, 'password', 'Manual password toggle must default input type to password');
+    assert.equal(toggle.getAttribute('tabindex'), '-1', 'Manual toggle must get tabindex="-1"');
+    assert.equal(toggle.tabIndex, -1);
+    assert.match(toggle.innerHTML, /<svg[^>]*>/, 'Empty manual toggle must get default eye SVG');
+
+    toggle.click();
+    assert.equal(input.type, 'text');
+    assert.match(toggle.innerHTML, /M2 2l20 20/);
+  });
+
+  it('7.4 Disabled password input disables toggle and ignores clicks; Kaui.init() is idempotent and preserves revealed state', () => {
+    const { doc, MockElement, Kaui } = createPasswordRuntime();
+    const disabledInput = new MockElement('input', { type: 'password', class: 'k-input', id: 'pwd-disabled', disabled: '' });
+    const activeInput = new MockElement('input', { type: 'password', class: 'k-input', id: 'pwd-active' });
+    doc.body.appendChild(disabledInput);
+    doc.body.appendChild(activeInput);
+
+    Kaui.init();
+
+    const disabledToggle = disabledInput.parentElement.querySelector('[data-k-password-toggle]');
+    assert.equal(disabledToggle.disabled, true);
+    disabledToggle.click();
+    assert.equal(disabledInput.type, 'password', 'Disabled toggle must not reveal password');
+
+    const activeToggle = activeInput.parentElement.querySelector('[data-k-password-toggle]');
+    activeToggle.click();
+    assert.equal(activeInput.type, 'text');
+
+    // Re-running Kaui.init() must not duplicate toggles/wrappers or reset revealed state
+    Kaui.init();
+    assert.equal(doc.querySelectorAll('[data-k-password-toggle]').length, 2);
+    assert.equal(activeInput.type, 'text', 'Re-running Kaui.init() must not re-hide an already revealed password');
+    activeToggle.click();
+    assert.equal(activeInput.type, 'password', 'Toggle must not be double-bound across Kaui.init() calls');
+  });
+
+  it('7.5 Dynamically added input[type="password"] gets eye toggle with tabindex="-1" via MutationObserver', () => {
+    const { doc, MockElement, triggerMutations } = createPasswordRuntime();
+    const dynamicSection = new MockElement('div', { class: 'k-form-group' });
+    const dynamicInput = new MockElement('input', { type: 'password', class: 'k-input', id: 'pwd-dynamic' });
+    dynamicSection.appendChild(dynamicInput);
+    doc.body.appendChild(dynamicSection);
+
+    triggerMutations([dynamicSection]);
+
+    const wrapper = dynamicInput.parentElement;
+    assert.ok(wrapper && wrapper.classList.contains('k-input-wrapper'));
+    const toggle = wrapper.querySelector('[data-k-password-toggle]');
+    assert.ok(toggle, 'Dynamically added password input must automatically receive eye toggle');
+    assert.equal(toggle.getAttribute('tabindex'), '-1');
+    assert.equal(dynamicInput.type, 'password');
+
+    toggle.click();
+    assert.equal(dynamicInput.type, 'text');
+  });
+
+  it('7.6 CSS contract hides native browser password reveal icon, styles disabled toggle, and pads bare wrapped inputs', () => {
+    const css = fs.readFileSync(path.resolve('dist/kaui.css'), 'utf8');
+    assert.match(css, /::-ms-reveal/, 'CSS must suppress browser native reveal icon to avoid double eyes');
+    assert.match(css, /\.k-input__password-toggle:disabled/, 'CSS must style disabled password toggle');
+    assert.match(css, /> input/, 'CSS must apply right padding to bare wrapped inputs');
+  });
+});

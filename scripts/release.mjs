@@ -175,7 +175,7 @@ function main() {
           `## ${nextVersion}`,
           '',
           `- Synchronized with KAUI CSS Kit v${nextVersion}.`,
-          '- Removed bold/semibold font-weight on active sidebar items (`.k-sidebar__link.is-active` and demo `.demo-sidebar__link.is-active`) and pinned regular weight (`var(--k-weight-normal, 400)`) on `.k-sidebar__link` and `.k-tabs__tab`.',
+          '- Upgraded KAUI Chart to v2 Universal Multi-Layer Canvas 2D Engine (multi-pane, multi-axis, custom layers, interactive annotations, transforms, PNG export, and live theme sync).',
           ''
         ].join('\n');
         pubChangelog = `${changelogNotes}\n` + pubChangelog;
