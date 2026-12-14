@@ -143,8 +143,14 @@
 // Password toggles and date/month ranges
 // --------------------------------------------------------------------------
 
-.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > .k-input {
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > .k-input,
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > input {
   padding-right: 2.75rem;
+}
+
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > input::-ms-reveal,
+.k-input-wrapper:has(> .k-input__password-toggle, > [data-k-password-toggle]) > input::-ms-clear {
+  display: none;
 }
 
 .k-input__password-toggle,
@@ -174,6 +180,8 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .k-input__password-toggle:hover,
@@ -189,6 +197,13 @@
 [data-k-password-toggle]:focus-visible {
   outline: 2px solid var(--k-primary);
   outline-offset: 1px;
+}
+
+.k-input__password-toggle:disabled,
+[data-k-password-toggle]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .k-input-range {

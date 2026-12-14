@@ -1259,7 +1259,9 @@
       'platform-release': 'npm run audit:license\nnpm run verify:release\nnpm test',
 
       'chart-donut': '<div id="status-chart" class="k-chart k-chart--sm k-chart--donut" data-k-chart="donut" aria-label="Project status"></div>\n<script>\nKauiChart.create("#status-chart", { type: "donut", labels: ["Done", "Review", "Todo"], datasets: [{ id: "status", label: "Status", data: [58, 24, 18] }] });\n</script>',
-      'chart-realtime': '<div id="traffic-chart" class="k-chart" data-k-chart="line" aria-label="Realtime traffic"></div>\n<script>\nconst chart = KauiChart.create("#traffic-chart", { type: "line", maxPoints: 60, datasets: [{ id: "requests", label: "Requests", data: [] }] });\nsetInterval(() => chart.push({ time: Date.now(), values: { requests: Math.round(Math.random() * 100) } }), 1000);\n</script>',
+      'chart-realtime': '<div id="traffic-chart" class="k-chart k-chart--lg" data-k-chart="line" aria-label="Realtime telemetry"></div>\n<script>\nconst chart = KauiChart.create("#traffic-chart", {\n  type: "line", maxPoints: 40, xAxis: { type: "time" },\n  panes: [{ id: "main", weight: 0.65 }, { id: "latency", weight: 0.35, yAxis: { unit: "ms" } }],\n  datasets: [{ id: "requests", label: "Req/s", data: [] }, { id: "latency", label: "P95 ms", pane: "latency", type: "area", data: [] }]\n});\n</script>',
+      'chart-iot': '<div id="iot-chart" class="k-chart k-chart--lg"></div>\n<script>\nconst iot = KauiChart.create("#iot-chart", {\n  xAxis: { type: "time", interactive: true },\n  yAxes: { left: { position: "left", unit: "°C" }, right: { position: "right", unit: "%" } },\n  toolbar: { layers: true, zoomFit: true, exportPng: true, fullscreen: true }\n});\niot.addZone({ id: "safe-temp", yAxis: "left", from: 18, to: 24, label: "Optimal 18–24°C" });\n</script>',
+      'chart-terminal': '<div id="terminal-chart" class="k-chart k-chart--terminal" data-k-chart="candlestick"></div>\n<script>\nconst tv = KauiChart.create("#terminal-chart", {\n  symbol: "BTC/USDT", type: "candlestick", timeframe: "1H",\n  timeframes: ["1m", "5m", "15m", "1H", "1D"],\n  toolbar: { chartTypes: ["candlestick", "hollow", "ohlc", "area", "line", "baseline"], layers: true, zoomFit: true, exportPng: true, fullscreen: true },\n  drawingBar: true, legend: true\n});\ntv.setMainData(bars);\ntv.addIndicator("ema", { period: 20 });\ntv.addIndicator("rsi", { period: 14 });\n</script>',
 
     };
 
@@ -1633,28 +1635,258 @@
     }
 
 
-    // Dependency-free chart showcase: realtime push + static SVG examples.
+    // KAUI Chart v2 Multi-Industry Showcase
     if (window.KauiChart) {
-      var line = window.KauiChart.create('#demo-line-chart', { type: 'line', labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ id: 'revenue', label: 'Revenue', color: 'var(--k-chart-1)', data: [42, 58, 51, 74, 68, 88] }, { id: 'orders', label: 'Orders', color: 'var(--k-chart-3)', data: [28, 36, 44, 40, 56, 63] }] });
-      var bar = window.KauiChart.create('#demo-bar-chart', { type: 'bar', labels: ['Q1', 'Q2', 'Q3', 'Q4'], datasets: [{ id: 'sales', label: 'Sales', color: 'var(--k-chart-1)', data: [42, 68, 54, 82] }, { id: 'target', label: 'Target', color: 'var(--k-chart-2)', data: [55, 60, 65, 70] }] });
-      var donut = window.KauiChart.create('#demo-donut-chart', { type: 'donut', labels: ['Done', 'Review', 'Todo'], datasets: [{ id: 'status', label: 'Status', data: [58, 24, 18] }] });
-      var realtime = window.KauiChart.create('#demo-realtime-chart', {
-        type: 'line', maxPoints: 24, pauseWhenHidden: true,
-        labels: [], datasets: [{ id: 'requests', label: 'Requests', color: 'var(--k-chart-1)', data: [] }, { id: 'errors', label: 'Errors', color: 'var(--k-chart-2)', data: [] }]
+      var chartInstances = [];
+      var intervals = [];
+
+      // 1. Business & SaaS: Revenue + Orders + Target Reference Line
+      if (document.querySelector('#demo-line-chart')) {
+        var line = window.KauiChart.create('#demo-line-chart', {
+          type: 'area',
+          toolbar: { layers: true, scaleModes: false, zoomFit: false, exportPng: true, fullscreen: false },
+          legend: true,
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+          datasets: [
+            { id: 'revenue', label: 'Revenue ($K)', type: 'area', smooth: true, color: 'var(--k-chart-1)', data: [42, 58, 51, 74, 68, 88, 94, 106] },
+            { id: 'orders', label: 'Orders', type: 'line', smooth: true, color: 'var(--k-chart-3)', data: [28, 36, 44, 40, 56, 63, 71, 79] }
+          ]
+        });
+        line.addReferenceLine({ id: 'kpi-target', value: 85, color: '#f59e0b', style: 'dashed', label: 'Q3 Target', showValue: true });
+        chartInstances.push(line);
+      }
+
+      // 2. E-commerce: Grouped Bar
+      if (document.querySelector('#demo-bar-chart')) {
+        var bar = window.KauiChart.create('#demo-bar-chart', {
+          type: 'bar',
+          labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+          datasets: [
+            { id: 'sales', label: 'Sales', color: 'var(--k-chart-1)', data: [42, 68, 54, 82] },
+            { id: 'target', label: 'Target', color: 'var(--k-chart-2)', data: [55, 60, 65, 70] }
+          ]
+        });
+        chartInstances.push(bar);
+      }
+
+      // 3. Portfolio: Donut with interactive hover & center KPI
+      if (document.querySelector('#demo-donut-chart')) {
+        var donut = window.KauiChart.create('#demo-donut-chart', {
+          type: 'donut',
+          labels: ['Done', 'Review', 'Todo'],
+          datasets: [{ id: 'status', label: 'Tasks', data: [58, 24, 18] }]
+        });
+        chartInstances.push(donut);
+      }
+
+      // 4. DevOps Telemetry: Realtime Multi-Pane (Req/s + P95 Latency sub-pane)
+      if (document.querySelector('#demo-realtime-chart')) {
+        var now = Date.now();
+        var initLabels = [], initReq = [], initErr = [], initLat = [];
+        for (var r = 20; r >= 1; r--) {
+          initLabels.push(now - r * 1000);
+          initReq.push(55 + Math.round(Math.sin(r * 0.5) * 18 + (r % 4) * 4));
+          initErr.push(5 + (r % 5) * 2);
+          initLat.push(32 + Math.round(Math.cos(r * 0.4) * 14 + (r % 3) * 6));
+        }
+        var realtime = window.KauiChart.create('#demo-realtime-chart', {
+          type: 'line',
+          maxPoints: 36,
+          pauseWhenHidden: true,
+          xAxis: { type: 'time' },
+          yAxes: { right: { unit: 'req/s', precision: 0 } },
+          panes: [
+            { id: 'main', weight: 0.62, yAxes: { right: { unit: 'req/s', precision: 0 } } },
+            { id: 'latency', weight: 0.38, yAxes: { right: { unit: 'ms', precision: 0 } } }
+          ],
+          labels: initLabels,
+          datasets: [
+            { id: 'requests', label: 'Requests/s', pane: 'main', type: 'area', smooth: true, color: 'var(--k-chart-1)', data: initReq },
+            { id: 'errors', label: 'Errors/s', pane: 'main', type: 'line', color: 'var(--k-chart-5)', data: initErr },
+            { id: 'latency', label: 'P95 Latency', pane: 'latency', type: 'baseline', baseValue: 50, smooth: true, data: initLat }
+          ]
+        });
+        realtime.addReferenceLine({ id: 'sla-req', pane: 'main', value: 85, color: '#ef4444', style: 'dashed', label: 'Alert >85' });
+        realtime.addZone({ id: 'sla-lat', pane: 'latency', from: 0, to: 50, color: '#10b981', opacity: 0.1, label: 'SLA <50ms' });
+        chartInstances.push(realtime);
+
+        var streamActive = true;
+        var stream = setInterval(function () {
+          if (!streamActive) return;
+          var t = Date.now();
+          realtime.push({
+            time: t,
+            values: {
+              requests: 48 + Math.round(Math.random() * 44),
+              errors: 3 + Math.round(Math.random() * 12),
+              latency: 26 + Math.round(Math.random() * 42)
+            }
+          });
+        }, 750);
+        intervals.push(stream);
+
+        var toggle = document.querySelector('[data-chart-toggle]'), clear = document.querySelector('[data-chart-clear]');
+        if (toggle) toggle.addEventListener('click', function () {
+          streamActive = !streamActive;
+          if (streamActive) { realtime.resume(); toggle.textContent = 'Pause'; }
+          else { realtime.pause(); toggle.textContent = 'Resume'; }
+        });
+        if (clear) clear.addEventListener('click', function () { realtime.clear(); });
+      }
+
+      // 5. IoT & Science: Multi-Axis + Tolerance Range Band
+      if (document.querySelector('#demo-iot-chart')) {
+        var iotLabels = [], tempBand = [], tempMean = [], humidity = [];
+        var tBase = Date.now() - 120 * 600000;
+        for (var i = 0; i < 120; i++) {
+          iotLabels.push(tBase + i * 600000);
+          var wave = 21 + Math.sin(i * 0.14) * 3.8 + Math.cos(i * 0.05) * 1.4;
+          var spread = 1.6 + Math.abs(Math.sin(i * 0.2)) * 1.2;
+          tempMean.push(Number(wave.toFixed(2)));
+          tempBand.push({ low: Number((wave - spread).toFixed(2)), high: Number((wave + spread).toFixed(2)) });
+          humidity.push(Number((52 + Math.cos(i * 0.11) * 16).toFixed(1)));
+        }
+        var iot = window.KauiChart.create('#demo-iot-chart', {
+          title: 'Cleanroom Sensor #A4',
+          xAxis: { type: 'time', interactive: true },
+          yAxes: {
+            left: { position: 'left', unit: '°C', precision: 1, min: 12, max: 32 },
+            right: { position: 'right', unit: '%', precision: 0, min: 20, max: 90 }
+          },
+          toolbar: { layers: true, scaleModes: false, zoomFit: true, exportPng: true, fullscreen: true },
+          legend: true,
+          labels: iotLabels,
+          datasets: [
+            { id: 'humidity', label: 'Humidity (%)', type: 'bar', yAxis: 'right', opacity: 0.35, showLabels: false, isSecondaryOverlay: true, color: 'var(--k-chart-1)', data: humidity },
+            { id: 'temp-band', label: 'Tolerance Min–Max', type: 'range', yAxis: 'left', color: 'var(--k-chart-3)', lineStyle: 'dashed', data: tempBand },
+            { id: 'temp', label: 'Temperature (°C)', type: 'line', yAxis: 'left', smooth: true, lineWidth: 2.2, color: 'var(--k-chart-2)', data: tempMean }
+          ]
+        });
+        iot.addZone({ id: 'optimal-temp', yAxis: 'left', from: 18, to: 24, color: '#10b981', opacity: 0.1, label: 'Optimal 18–24°C' });
+        iot.addReferenceLine({ id: 'max-alarm', yAxis: 'left', value: 26, color: '#ef4444', style: 'dashed', label: 'Alert 26°C' });
+        chartInstances.push(iot);
+      }
+
+      // 6. Financial & Market Terminal: Full Multi-Layer + Sub-pane + Drawing Tools
+      if (document.querySelector('#demo-terminal-chart')) {
+        function makeBars(count, tfMinutes, startPrice) {
+          var bars = [];
+          var price = startPrice;
+          var seed = tfMinutes * 17 + 42;
+          var t0 = Date.now() - count * tfMinutes * 60000;
+          for (var b = 0; b < count; b++) {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            var rnd = (seed % 1000) / 1000;
+            var drift = Math.sin(b * 0.08) * 140 + (rnd - 0.485) * 420;
+            var open = price;
+            var close = Math.max(20000, open + drift);
+            var high = Math.max(open, close) + 60 + ((seed >>> 4) % 180);
+            var low = Math.min(open, close) - 60 - ((seed >>> 8) % 180);
+            var vol = 180 + Math.abs(close - open) * 2.4 + ((seed >>> 12) % 450);
+            bars.push({
+              time: t0 + b * tfMinutes * 60000,
+              open: Math.round(open * 100) / 100,
+              high: Math.round(high * 100) / 100,
+              low: Math.round(low * 100) / 100,
+              close: Math.round(close * 100) / 100,
+              volume: Math.round(vol)
+            });
+            price = close;
+          }
+          return bars;
+        }
+
+        var tfMap = { '1m': 1, '5m': 5, '15m': 15, '1H': 60, '1D': 1440 };
+        var bars = makeBars(180, 60, 64200);
+        var term = window.KauiChart.create('#demo-terminal-chart', {
+          symbol: 'BTC / USDT',
+          type: 'candlestick',
+          timeframe: '1H',
+          timeframes: ['1m', '5m', '15m', '1H', '1D'],
+          xAxis: { type: 'time', interactive: true, barSpacing: 9, rightOffset: 4 },
+          yAxes: { right: { position: 'right', prefix: '$', precision: 2 } },
+          toolbar: {
+            chartTypes: [
+              { label: 'Candles', value: 'candlestick' },
+              { label: 'Hollow', value: 'hollow' },
+              { label: 'OHLC', value: 'ohlc' },
+              { label: 'Area', value: 'area' },
+              { label: 'Line', value: 'line' },
+              { label: 'Baseline', value: 'baseline' }
+            ],
+            scaleModes: true,
+            layers: true,
+            zoomFit: true,
+            exportPng: true,
+            fullscreen: true
+          },
+          drawingBar: true,
+          legend: true,
+          onTimeframeChange: function (tf) {
+            bars = makeBars(180, tfMap[tf] || 60, 64200);
+            term.setMainData(bars);
+          }
+        });
+        term.setMainData(bars);
+        term.addIndicator('ema', { id: 'ema-20', period: 20, color: '#38bdf8', label: 'EMA(20)' });
+        term.addIndicator('bollinger', { id: 'bb-20', period: 20, stdDev: 2, color: '#a78bfa' });
+        term.addIndicator('rsi', { id: 'rsi-14', period: 14, color: '#f59e0b' });
+
+        var lastClose = bars[bars.length - 1].close;
+        term.addReferenceLine({ id: 'entry-line', value: Math.round(lastClose * 0.985), color: '#38bdf8', style: 'dashed', label: 'Entry', showValue: true });
+        term.setMarkers('main', [
+          { time: bars[bars.length - 42].time, position: 'belowBar', shape: 'arrowUp', color: '#10b981', text: 'BUY' },
+          { time: bars[bars.length - 18].time, position: 'aboveBar', shape: 'arrowDown', color: '#ef4444', text: 'TP' }
+        ]);
+        // Custom Layer Plugin example: Institutional Demand Zone below series
+        var zoneLow = Math.round(lastClose * 0.96);
+        var zoneHigh = Math.round(lastClose * 0.972);
+        term.addLayer({
+          id: 'demand-zone',
+          label: 'Demand Zone (Custom Layer)',
+          pane: 'main',
+          zOrder: 'belowSeries',
+          color: '#10b981',
+          draw: function (ctx, view) {
+            var y1 = view.yToPx(zoneHigh);
+            var y2 = view.yToPx(zoneLow);
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
+            ctx.fillRect(view.plotLeft, y1, view.plotWidth, y2 - y1);
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(view.plotLeft, y1, view.plotWidth, y2 - y1);
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#10b981';
+            ctx.font = '600 10.5px system-ui, sans-serif';
+            ctx.fillText('DEMAND ZONE', view.plotLeft + 8, y1 + 12);
+          }
+        });
+        chartInstances.push(term);
+
+        // Simulated live price tick every 800ms
+        var tickTimer = setInterval(function () {
+          var prev = bars[bars.length - 1];
+          if (!prev) return;
+          var delta = (Math.random() - 0.49) * 140;
+          var nextClose = Math.max(20000, prev.close + delta);
+          var updated = {
+            time: prev.time,
+            open: prev.open,
+            high: Math.max(prev.high, nextClose),
+            low: Math.min(prev.low, nextClose),
+            close: Math.round(nextClose * 100) / 100,
+            volume: prev.volume + Math.round(Math.random() * 18)
+          };
+          bars[bars.length - 1] = updated;
+          term.updateBar(updated);
+        }, 800);
+        intervals.push(tickTimer);
+      }
+
+      window.addEventListener('beforeunload', function () {
+        intervals.forEach(clearInterval);
+        chartInstances.forEach(function (c) { c.destroy(); });
       });
-      var tick = 0, streamActive = true, stream = setInterval(function () {
-        if (!streamActive) return;
-        tick += 1;
-        realtime.push({ time: Date.now(), values: { requests: 45 + Math.round(Math.random() * 40), errors: 4 + Math.round(Math.random() * 12) } });
-      }, 700);
-      var toggle = document.querySelector('[data-chart-toggle]'), clear = document.querySelector('[data-chart-clear]');
-      if (toggle) toggle.addEventListener('click', function () {
-        streamActive = !streamActive;
-        if (streamActive) { realtime.resume(); toggle.textContent = 'Pause'; }
-        else { realtime.pause(); toggle.textContent = 'Resume'; }
-      });
-      if (clear) clear.addEventListener('click', function () { realtime.clear(); });
-      window.addEventListener('beforeunload', function () { clearInterval(stream); realtime.destroy(); line.destroy(); bar.destroy(); donut.destroy(); });
     }
 
     }

@@ -345,11 +345,8 @@
   &lt;input class="k-input" type="email" placeholder="user@company.com"&gt;
 &lt;/div&gt;
 
-&lt;!-- 3. Password input with native eye toggle --&gt;
-&lt;div class="k-input-wrapper"&gt;
-  &lt;input type="password" id="user-pwd" class="k-input" placeholder="Password"&gt;
-  &lt;button type="button" class="k-input__password-toggle" data-k-password-toggle="user-pwd" aria-label="Toggle password"&gt;&lt;/button&gt;
-&lt;/div&gt;
+&lt;!-- 3. Password input (default eye toggle with tabindex="-1" is attached automatically) --&gt;
+&lt;input type="password" id="user-pwd" class="k-input" placeholder="Password"&gt;
 
 &lt;!-- 4. Date Picker (yyyy-MM-dd) --&gt;
 &lt;input type="text" class="k-input" data-k-input-format="date" placeholder="yyyy-MM-dd"&gt;
